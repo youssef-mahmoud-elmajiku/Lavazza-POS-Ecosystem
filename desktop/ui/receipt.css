@@ -1,0 +1,306 @@
+/* =====================================================================
+   Bon Lavazza POS - Thermal Receipt Styling (80mm & 58mm Standard)
+   Supports On-screen High-res Preview & Direct Hardware / Qt Printing
+   ===================================================================== */
+
+.thermal-receipt {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  background: #fff;
+  color: #000;
+  padding: 14px 12px;
+  font-family: 'Cairo', 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.38;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  border-radius: 4px;
+  direction: rtl;
+}
+
+.thermal-receipt.size-58mm {
+  max-width: 225px;
+  padding: 10px 8px;
+  font-size: 10.5px;
+}
+
+/* Header */
+.rcpt-header {
+  text-align: center;
+  border-bottom: 1.5px dashed #000;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.rcpt-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 5px;
+}
+.rcpt-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #000;
+  filter: grayscale(100%) contrast(140%);
+}
+.thermal-receipt.size-58mm .rcpt-logo {
+  width: 50px;
+  height: 50px;
+}
+.rcpt-brand-name {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+.rcpt-brand-sub {
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.rcpt-contact-line {
+  font-size: 10px;
+  color: #111;
+  font-weight: 600;
+}
+.rcpt-phone-highlight {
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #000;
+  background: #f2f2f2;
+  padding: 2px 6px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* Meta Info Block */
+.rcpt-meta-block {
+  border-bottom: 1px dashed #000;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  font-size: 11px;
+}
+.rcpt-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+.rcpt-check-highlight {
+  font-size: 14px;
+  font-weight: 900;
+}
+.rcpt-type-box {
+  background: #000;
+  color: #fff;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-weight: 800;
+  font-size: 10.5px;
+}
+
+.rcpt-delivery-box {
+  margin-top: 5px;
+  padding: 5px 6px;
+  border: 1px solid #000;
+  border-radius: 4px;
+  background: #f9f9f9;
+  font-size: 10.5px;
+}
+.rcpt-courier-box {
+  margin-top: 4px;
+  padding: 4px 6px;
+  border: 1.5px dashed #000;
+  background: #f3f3f3;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+/* Items Table */
+.rcpt-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 8px;
+  font-size: 11px;
+}
+.rcpt-items-table th {
+  border-bottom: 1.5px solid #000;
+  padding: 4px 0;
+  text-align: right;
+  font-weight: 800;
+}
+.rcpt-items-table th:last-child {
+  text-align: left;
+}
+.rcpt-items-table td {
+  padding: 4px 0;
+  vertical-align: top;
+  border-bottom: 1px dotted #aaa;
+}
+.rcpt-item-name {
+  font-weight: 800;
+  font-size: 11px;
+}
+.rcpt-item-sub {
+  font-size: 9.5px;
+  color: #222;
+  line-height: 1.25;
+}
+.rcpt-item-calc {
+  font-size: 10px;
+  color: #222;
+}
+.rcpt-item-total {
+  font-weight: 800;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Totals Summary */
+.rcpt-totals-block {
+  border-bottom: 1.5px dashed #000;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+}
+.rcpt-total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+.rcpt-grand-row {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1.5px solid #000;
+  border-bottom: 1.5px solid #000;
+  padding: 5px 0;
+  margin: 5px 0;
+  font-size: 14.5px;
+  font-weight: 900;
+}
+
+/* Payment & Tender */
+.rcpt-tender-block {
+  font-size: 11px;
+  border-bottom: 1px dashed #000;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+/* Barcode & QR */
+.rcpt-qr-section {
+  text-align: center;
+  margin: 8px 0;
+}
+.rcpt-qr-svg-wrap {
+  display: inline-block;
+  padding: 4px;
+  border: 1px solid #000;
+  background: #fff;
+  margin-bottom: 3px;
+}
+.rcpt-qr-caption {
+  font-size: 9px;
+  font-weight: 700;
+  color: #111;
+}
+
+/* Barcode display */
+.rcpt-barcode {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-top: 4px;
+  font-weight: bold;
+}
+
+/* Footer Note & Elmajiku Code Branding */
+.rcpt-footer {
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.35;
+}
+.rcpt-footer strong {
+  display: block;
+  font-size: 10.5px;
+  margin-bottom: 4px;
+}
+.rcpt-dev-credit {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #000;
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: #000;
+}
+.rcpt-dev-credit .dev-company {
+  font-weight: 900;
+  font-size: 10px;
+}
+.rcpt-dev-credit .dev-site {
+  font-family: 'Courier New', monospace;
+  font-weight: 800;
+  font-size: 9.5px;
+  direction: ltr;
+  display: block;
+}
+
+/* ================= PRINT MEDIA QUERY ================= */
+@page {
+  margin: 2mm;
+}
+
+@media print {
+  html, body {
+    height: auto !important;
+    width: 100% !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .pos-header,
+  .pos-navbar,
+  .pos-workspace,
+  .pos-modal-overlay {
+    display: none !important;
+  }
+  #modalReceiptPreview {
+    display: block !important;
+    position: static !important;
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .modal-receipt {
+    box-shadow: none !important;
+    border: none !important;
+    max-height: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: #fff !important;
+  }
+  .modal-receipt .modal-header,
+  .modal-receipt .modal-footer {
+    display: none !important;
+  }
+  .receipt-scroll-body {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .thermal-receipt {
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 80mm !important;
+    padding: 2mm !important;
+    margin: 0 auto !important;
+    border-radius: 0 !important;
+  }
+  .thermal-receipt.size-58mm {
+    max-width: 58mm !important;
+  }
+}

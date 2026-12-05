@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#D4AF37">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>مركز الإدارة والماليات الموحد لبن لفازا | LAVAZZA Finance & Hub</title>
+
+  <link rel="manifest" href="/admin/manifest.webmanifest">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <link rel="apple-touch-icon" href="/assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Readex+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <a href="/" class="admin-brand" target="_blank" title="فتح واجهة المتجر الإلكتروني">
+        <img src="/assets/logo.jpg" alt="بن لفازا">
+        <div class="admin-brand-text">
+          <h1>بن لفازا <span>LAVAZZA Finance Hub</span></h1>
+          <p>متابعة الفلوس الداخلة والخارجة • الفروع الـ 4 • المبيعات والأوردرات من أي مكان</p>
+        </div>
+      </a>
+
+      <div class="admin-header-actions">
+        <span class="live-sse-pill" id="liveStreamPill" title="حالة البث المباشر مع الفروع">
+          <span class="sse-dot"></span>
+          <span id="liveStreamText">بث مباشر نشط</span>
+        </span>
+
+        <span class="user-role-pill" id="activeUserPill">
+          <span id="activeUserRoleIcon">👑</span>
+          <span id="activeUserName">المدير العام</span>
+        </span>
+
+        <button class="btn-admin btn-admin-gold" id="btnOpenManualCashflow" title="تسجيل حركة مالية وارد أو منصرف">
+          ➕ تسجيل حركة مالية
+        </button>
+        <button class="btn-admin" id="btnRemoteAccess" title="الدخول من الموبايل أو من خارج المحل">
+          🌐 الدخول عن بُعد
+        </button>
+        <button class="btn-admin" id="btnPrintFinanceReport" title="طباعة التقرير المالي الشامل للخزينة">
+          🖨️ تقرير مالي
+        </button>
+        <button class="btn-admin" id="btnExportCashflow" title="تصدير دفتر الوارد والمنصرف إكسيل">
+          📥 إكسيل الخزينة
+        </button>
+        <button class="btn-admin" id="soundToggleBtn" title="تنبيه صوتي عند وصول طلبات الموقع">
+          🔔
+        </button>
+        <button class="btn-admin" id="refreshBtn" title="تحديث فوري">
+          🔄
+        </button>
+        <button class="btn-admin" id="logoutBtn" style="color: var(--danger); border-color: rgba(229,57,53,0.35);">
+          🚪 خروج
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="admin-main" id="adminMainShell">
+
+    <!-- Global Scope & Period Controls -->
+    <section class="admin-scope-bar">
+      <div class="scope-group">
+        <label>🏛️ الفرع:</label>
+        <select id="globalBranchFilter" class="toolbar-select">
+          <option value="all">جميع فروع الفيوم (4 فروع + الإدارة)</option>
+        </select>
+
+        <div class="period-pills-group" id="periodPillsGroup">
+          <button type="button" class="period-pill active" data-period="today">اليوم</button>
+          <button type="button" class="period-pill" data-period="week">آخر 7 أيام</button>
+          <button type="button" class="period-pill" data-period="month">آخر 30 يوماً</button>
+          <button type="button" class="period-pill" data-period="all">كل الأيام</button>
+        </div>
+
+        <div class="date-range-inputs">
+          <input type="date" id="fromDateFilter" class="toolbar-input compact-date" title="من تاريخ">
+          <span style="color: var(--text-dim); font-size: 12px;">إلى</span>
+          <input type="date" id="toDateFilter" class="toolbar-input compact-date" title="إلى تاريخ">
+        </div>
+      </div>
+
+      <div class="scope-meta" id="lastSyncMeta">
+        ⚡ آخر تحديث: --:--:--
+      </div>
+    </section>
+
+    <!-- Top Financial & Operational KPIs -->
+    <section class="stats-grid">
+      <div class="stat-card stat-success">
+        <div class="stat-title"><span>💰 إجمالي الفلوس اللي داخلة (الوارد)</span><span>+</span></div>
+        <div class="stat-value dir-in" id="kpiTotalIn">0.00 ج.م</div>
+        <div class="stat-sub" id="kpiSalesSub">كاش: 0 ج • فيزا: 0 ج • محفظة: 0 ج</div>
+      </div>
+
+      <div class="stat-card stat-danger">
+        <div class="stat-title"><span>💸 إجمالي الفلوس اللي خارجة (المنصرف)</span><span>-</span></div>
+        <div class="stat-value dir-out" id="kpiTotalOut">0.00 ج.م</div>
+        <div class="stat-sub" id="kpiOutSub">مصروفات: 0 ج • خزنة: 0 ج • مرتجعات: 0 ج</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-title"><span>⚖️ صافي الخزينة والتدفق النقدي</span><span>💎</span></div>
+        <div class="stat-value" id="kpiNetBalance">0.00 ج.م</div>
+        <div class="stat-sub" id="kpiNetSub">الداخل مطروحاً منه المنصرف</div>
+      </div>
+
+      <div class="stat-card stat-info">
+        <div class="stat-title"><span>🏦 السيولة الحالية بأدراج الفروع الآن</span><span>📡</span></div>
+        <div class="stat-value" id="kpiTotalDrawerCash">0.00 ج.م</div>
+        <div class="stat-sub" id="kpiOnlineBranchesSub">0 / 4 فروع متصلة • 0 أوردرات ويب معلقة</div>
+      </div>
+    </section>
+
+    <!-- Visual Money IN vs OUT Analytics Panel -->
+    <section class="finance-charts-grid" id="financeVisualPanel">
+      <div class="finance-chart-card">
+        <div class="chart-card-head">
+          <h3>🏛️ ميزان الفلوس (الداخل مقابل الخارج) لكل فرع</h3>
+          <span class="mini-hint">اضغط على أي فرع لتصفية السجل</span>
+        </div>
+        <div class="branch-bars-list" id="branchComparisonChart"></div>
+      </div>
+
+      <div class="finance-chart-card">
+        <div class="chart-card-head">
+          <h3>📊 حركة آخر 7 أيام (الوارد + المنصرف -)</h3>
+          <span class="mini-hint">متابعة يومية فورية</span>
+        </div>
+        <div class="daily-chart-container" id="dailyCashflowChart"></div>
+      </div>
+    </section>
+
+    <!-- Live Fleet Monitor (4 Website Branches) -->
+    <section class="fleet-section">
+      <div class="section-mini-head">
+        <h2>🖥️ الحالة اللحظية لفروع بن لفازا الـ 4</h2>
+        <span class="mini-hint" id="kpiOnlineBranches">0 / 4 متصل</span>
+      </div>
+      <div class="branches-fleet-grid" id="branchesFleetGrid"></div>
+    </section>
+
+    <!-- Executive Navigation Tabs -->
+    <nav class="hub-tabs-bar">
+      <button class="hub-tab active" data-hubtab="cashflow">💹 دفتر الخزينة (كل الداخل والخارج)</button>
+      <button class="hub-tab" data-hubtab="orders">📋 كل الطلبات والفواتير (موقع + فروع)</button>
+      <button class="hub-tab" data-hubtab="shifts">🧾 تقارير تقفيل الشيفتات (Z-Reports)</button>
+      <button class="hub-tab" data-hubtab="analytics">🔥 الأكثر مبيعاً والأرباح</button>
+      <button class="hub-tab" data-hubtab="audit">🛡️ سجل الرقابة والأمان</button>
+      <button class="hub-tab hidden" data-hubtab="users" id="hubTabUsers">👥 المديرين والموظفين</button>
+    </nav>
+
+    <!-- TAB 1: CASHFLOW LEDGER (MONEY IN & MONEY OUT) -->
+    <section class="hub-pane active" id="pane-cashflow">
+      <div class="admin-toolbar">
+        <div class="toolbar-filters">
+          <select id="filterCashDirection" class="toolbar-select">
+            <option value="all">الكل (الوارد والمنصرف)</option>
+            <option value="in">🟢 الوارد فقط (+ فلوس داخلة)</option>
+            <option value="out">🔴 المنصرف فقط (- فلوس خارجة)</option>
+          </select>
+          <select id="filterCashCategory" class="toolbar-select">
+            <option value="all">جميع التصنيفات المالية</option>
+            <option value="sale_cash">💵 مبيعات كاش</option>
+            <option value="sale_card">💳 مبيعات فيزا</option>
+            <option value="sale_wallet">📱 محفظة إلكترونية</option>
+            <option value="expense">💸 مصروفات تشغيل</option>
+            <option value="safe_drop">🏦 تسليم خزنة رئيسية</option>
+            <option value="supplier_payment">🚚 سداد مورد بن وخامات</option>
+            <option value="salary">👥 رواتب ومكافآت</option>
+            <option value="rent">🏢 إيجار وفواتير</option>
+            <option value="refund">↩️ مرتجعات وإلغاء</option>
+            <option value="deposit">💰 إيداعات وعهد</option>
+          </select>
+          <input type="text" id="cashSearchInput" class="toolbar-input" placeholder="🔍 بحث في البيان، الكاشير، أو رقم الفاتورة...">
+        </div>
+        <div style="font-size: 12px; color: var(--gold-light); font-weight: 700;" id="cashLedgerCount">0 عملية مالية مسجلة</div>
+      </div>
+
+      <div class="orders-table-wrapper">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>التوقيت</th>
+              <th>الفرع</th>
+              <th>الاتجاه</th>
+              <th>البند والتصنيف</th>
+              <th>المبلغ</th>
+              <th>المسؤول / المرجع</th>
+              <th>البيان والتفاصيل</th>
+            </tr>
+          </thead>
+          <tbody id="cashflowTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: UNIFIED ORDERS (WEB + BRANCH POS) -->
+    <section class="hub-pane" id="pane-orders">
+      <div class="admin-toolbar">
+        <div class="toolbar-filters">
+          <input type="text" id="searchInput" class="toolbar-input" placeholder="🔍 بحث برقم الشيك/الطلب، العميل، أو الهاتف...">
+          <select id="filterSource" class="toolbar-select">
+            <option value="all">كل المصادر (موقع + ديسكتوب)</option>
+            <option value="web">🌐 أوردرات الموقع الإلكتروني</option>
+            <option value="pos">🖥️ مبيعات الكاشير بالفروع</option>
+          </select>
+          <select id="filterStatus" class="toolbar-select">
+            <option value="all">كل الحالات</option>
+            <option value="pending">⏳ ويب قيد المراجعة</option>
+            <option value="pending_web">🔔 بانتظار قبول الفرع</option>
+            <option value="preparing">☕ قيد التحضير</option>
+            <option value="ready">📦 جاهز للطيار</option>
+            <option value="delivering">🛵 مع الطيار</option>
+            <option value="completed">✅ مكتمل</option>
+            <option value="cancelled">❌ ملغي</option>
+          </select>
+        </div>
+        <button class="btn-admin" onclick="exportOrdersCSV()">📄 تصدير طلبات الموقع</button>
+      </div>
+
+      <div class="orders-table-wrapper">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>الكود والمصدر</th>
+              <th>العميل / التوجيه</th>
+              <th>الفرع</th>
+              <th>الأصناف والتفاصيل</th>
+              <th>الحساب</th>
+              <th>الحالة</th>
+              <th>إجراءات سريعة</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: SHIFTS & Z-REPORTS -->
+    <section class="hub-pane" id="pane-shifts">
+      <div class="orders-table-wrapper">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>الفرع والشيفت</th>
+              <th>الكاشير</th>
+              <th>عهدة الافتتاح</th>
+              <th>مبيعات الكاش</th>
+              <th>فيزا / محفظة</th>
+              <th>المصروفات</th>
+              <th>المتوقع بالدرج</th>
+              <th>الجرد الفعلي والعجز/الزيادة</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="shiftsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: TOP PRODUCTS ANALYTICS -->
+    <section class="hub-pane" id="pane-analytics">
+      <div class="orders-table-wrapper" style="padding: 20px;">
+        <h3 style="color: var(--gold-primary); margin-bottom: 14px;">🔥 الأصناف الأكثر مبيعاً وإيراداً عبر المنظومة</h3>
+        <div id="topProductsContainer" class="top-products-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SECURITY & AUDIT LOG -->
+    <section class="hub-pane" id="pane-audit">
+      <div class="orders-table-wrapper">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>التوقيت</th>
+              <th>الفرع</th>
+              <th>المستخدم</th>
+              <th>نوع الحدث</th>
+              <th>التفاصيل الكاملة</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 6: STAFF & PERMISSIONS (OWNER / MANAGER ONLY) -->
+    <section class="hub-pane" id="pane-users">
+      <div class="admin-toolbar" style="flex-direction: column; align-items: stretch;">
+        <h3 style="color: var(--gold-primary); font-size: 16px; margin-bottom: 8px;">➕ إضافة حساب مدير أو مشرف أو كاشير</h3>
+        <form id="createUserForm" class="user-create-grid">
+          <input type="text" id="newUsername" class="toolbar-input" placeholder="اسم المستخدم (انجليزي)" required>
+          <input type="text" id="newFullName" class="toolbar-input" placeholder="الاسم الكامل بالعربي" required>
+          <select id="newUserRole" class="toolbar-select">
+            <option value="cashier">كاشير فرع</option>
+            <option value="supervisor">مشرف فرع</option>
+            <option value="manager">مدير تشغيل (كل الفروع)</option>
+            <option value="owner">مالك / مدير عام</option>
+          </select>
+          <select id="newUserBranch" class="toolbar-select">
+            <option value="*">جميع الفروع</option>
+            <option value="ring-road-1">فرع الدائري (دخلة ابشواي)</option>
+            <option value="ring-road-2">فرع الدائري (كريستال بلاس)</option>
+            <option value="kayman">فرع الكيمان</option>
+            <option value="damo">فرع دمو</option>
+          </select>
+          <input type="password" id="newUserPassword" class="toolbar-input" placeholder="كلمة المرور (6+ أحرف)" required>
+          <button type="submit" class="btn-admin btn-admin-gold">حفظ المستخدم ✓</button>
+        </form>
+      </div>
+
+      <div class="orders-table-wrapper">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>اسم المستخدم</th>
+              <th>الاسم الكامل</th>
+              <th>الدور الوظيفي</th>
+              <th>الفروع المسموحة</th>
+              <th>الحالة</th>
+              <th>تحكم</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Quick Nav (<768px) -->
+  <nav class="mobile-hub-nav" aria-label="التنقل السريع">
+    <button type="button" class="m-nav-btn active" data-hubtab="cashflow"><span>💹</span><small>الخزينة</small></button>
+    <button type="button" class="m-nav-btn" data-hubtab="orders"><span>📋</span><small>الطلبات</small></button>
+    <button type="button" class="m-nav-btn" data-hubtab="shifts"><span>🧾</span><small>الشيفتات</small></button>
+    <button type="button" class="m-nav-btn" data-hubtab="analytics"><span>🔥</span><small>الأرباح</small></button>
+    <button type="button" class="m-nav-btn" id="mobileBtnRemote"><span>🌐</span><small>عن بُعد</small></button>
+  </nav>
+
+  <!-- Manual Cashflow Modal (Record IN / OUT) -->
+  <div class="admin-login-overlay" id="manualCashflowModal" style="display: none;">
+    <div class="admin-login-box" style="max-width: 470px; text-align: right;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 style="margin:0; font-size:18px; color:var(--gold-primary);">💹 تسجيل حركة وارد أو منصرف</h2>
+        <button type="button" class="btn-admin" onclick="closeModalById('manualCashflowModal')" style="padding:4px 10px;">✕</button>
+      </div>
+      <form id="manualCashflowForm">
+        <div class="cf-dir-toggle">
+          <label class="cf-dir-opt">
+            <input type="radio" name="cfDirection" value="in">
+            <span>🟢 فلوس داخلة (وارد +)</span>
+          </label>
+          <label class="cf-dir-opt">
+            <input type="radio" name="cfDirection" value="out" checked>
+            <span>🔴 فلوس خارجة (منصرف -)</span>
+          </label>
+        </div>
+
+        <div class="modal-field-row">
+          <label>الفرع / الحساب:</label>
+          <select id="cfBranchId" class="toolbar-select" style="width:100%;">
+            <option value="central">🏛️ الإدارة / الخزينة الرئيسية</option>
+            <option value="ring-road-1">فرع الدائري (دخلة ابشواي)</option>
+            <option value="ring-road-2">فرع الدائري (كريستال بلاس)</option>
+            <option value="kayman">فرع الكيمان (شارع المدارس)</option>
+            <option value="damo">فرع دمو (أمام البريد)</option>
+          </select>
+        </div>
+
+        <div class="modal-field-row">
+          <label>نوع البند:</label>
+          <select id="cfCategory" class="toolbar-select" style="width:100%;">
+            <option value="supplier_payment">🚚 سداد مورد بن / خامات</option>
+            <option value="expense">💸 مصروفات تشغيل عامة</option>
+            <option value="salary">👥 رواتب ومكافآت موظفين</option>
+            <option value="rent">🏢 إيجار / كهرباء / إنترنت</option>
+            <option value="safe_drop">🏦 سحب للخزنة الرئيسية</option>
+            <option value="central_out">📤 منصرف إداري آخر</option>
+            <option value="central_in">💰 إيداع إداري / توريد رأس مال</option>
+            <option value="deposit">📥 عهدة إضافية للفرع</option>
+          </select>
+        </div>
+
+        <div class="modal-field-row">
+          <label>المبلغ (جنيه مصري):</label>
+          <input type="number" id="cfAmount" class="toolbar-input" style="width:100%; font-size:18px; font-weight:900; text-align:center;" placeholder="0.00" min="1" step="0.5" required>
+        </div>
+
+        <div class="modal-field-row">
+          <label>البيان والتفاصيل:</label>
+          <input type="text" id="cfNote" class="toolbar-input" style="width:100%;" placeholder="مثال: فاتورة بن أخضر، إيجار فرع الكيمان، توريد مسائي..." required>
+        </div>
+
+        <button type="submit" class="btn-admin btn-admin-gold" style="width:100%; justify-content:center; padding:12px; font-size:15px; margin-top:6px;">
+          حفظ في الدفتر المركزي ✓
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Remote Access & Anywhere Monitoring Modal -->
+  <div class="admin-login-overlay" id="remoteAccessModal" style="display: none;">
+    <div class="admin-login-box" style="max-width: 540px; text-align: right;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0; font-size:18px; color:var(--gold-primary);">🌐 متابعة الحسابات من الموبايل وأي مكان</h2>
+        <button type="button" class="btn-admin" onclick="closeModalById('remoteAccessModal')" style="padding:4px 10px;">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">
+        يمكنك فتح لوحة المدير <b>/manager</b> من موبايلك أو أي متصفح لمتابعة الفلوس الداخلة والخارجة لحظياً:
+      </p>
+      <div id="remoteAccessBody" class="remote-links-stack">
+        <div style="color:var(--text-muted);">جاري فحص روابط الاتصال...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Executive Login Overlay -->
+  <div class="admin-login-overlay" id="loginModal" style="display: none;">
+    <div class="admin-login-box">
+      <img src="/assets/logo.jpg" alt="بن لفازا">
+      <h2>بوابة المدير العام والإدارة المركزية</h2>
+      <p>سجّل الدخول لمتابعة حسابات الفروع الـ 4، الداخل والخارج، الخزائن، وأوردرات الويب</p>
+
+      <form id="loginForm">
+        <div style="margin-bottom: 12px; text-align: right;">
+          <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">اسم المستخدم:</label>
+          <input
+            type="text"
+            id="adminUsernameInput"
+            class="toolbar-input"
+            style="width: 100%; font-size: 15px; padding: 11px; direction: ltr; text-align: center;"
+            placeholder="admin / manager"
+            value="admin"
+            required
+            autocomplete="username"
+          >
+        </div>
+
+        <div style="margin-bottom: 16px; text-align: right;">
+          <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">كلمة المرور:</label>
+          <div style="position: relative;">
+            <input
+              type="password"
+              id="adminPasswordInput"
+              class="toolbar-input"
+              style="width: 100%; text-align: center; font-size: 16px; padding: 11px;"
+              placeholder="أدخل كلمة المرور..."
+              required
+              autocomplete="current-password"
+            >
+            <button type="button" id="btnToggleLoginPass" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px;">👁️</button>
+          </div>
+        </div>
+
+        <div id="loginErrorMsg" style="color: var(--danger); font-size: 12px; margin-bottom: 14px; display: none; font-weight: bold;"></div>
+
+        <button type="submit" class="btn-admin btn-admin-gold" style="width: 100%; justify-content: center; padding: 12px; font-size: 15px;">
+          تسجيل الدخول 🚀
+        </button>
+      </form>
+
+      <div style="margin-top: 18px; font-size: 11px; color: var(--text-dim);">
+        🔐 منظومة محمية بتشفير الصلاحيات الكامل — بن لفازا الفيوم
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Printable Receipt / Financial Summary -->
+  <div id="printTicketSection"></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

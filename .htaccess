@@ -1,0 +1,80 @@
+# =====================================================================
+# Bon Lavazza - Production Apache Configuration (.htaccess)
+# Designed for Apache 2.4 & InfinityFree Shared Hosting
+# =====================================================================
+
+# Prevent Directory Browsing and avoid MultiViews collisions
+Options -Indexes -MultiViews
+
+# Enable URL Rewriting
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 1. Enforce HTTPS 301 Redirection
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP:X-Forwarded-Proto} =http
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Ensure Authorization header is passed to PHP FastCGI
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Route dynamic API endpoints to PHP front-controller
+    RewriteRule ^api/orders/([A-Za-z0-9_-]+)$ api/index.php?endpoint=orders&id=$1 [QSA,L]
+    RewriteRule ^api/admin/orders/([A-Za-z0-9_-]+)$ api/index.php?endpoint=admin_order_update&id=$1 [QSA,L]
+    RewriteRule ^api/(.*)$ api/index.php?endpoint=$1 [QSA,L]
+
+    # Clean admin directory redirect
+    RewriteRule ^admin$ admin/ [R=301,L]
+</IfModule>
+
+# Set UTF-8 encoding by default for Arabic characters
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .json .svg
+
+# Security & CORS Headers
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PATCH, OPTIONS, HEAD"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Browser Caching for Fast Performance & Low Latency
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# Block access to database backups & config files
+<FilesMatch "(\.sql|\.json|\.env|\.git|\.md|package\.json|package-lock\.json)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Allow public access to catalog.json if needed
+<Files "catalog.json">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Allow from all
+    </IfModule>
+</Files>

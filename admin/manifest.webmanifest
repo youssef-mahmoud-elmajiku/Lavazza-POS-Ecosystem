@@ -1,0 +1,23 @@
+{
+  "name": "بن لفازا - إدارة الخزينة والفروع",
+  "short_name": "إدارة لفازا",
+  "description": "لوحة المدير المركزية لمتابعة الفلوس الداخلة والخارجة والأوردرات لجميع فروع بن لفازا",
+  "start_url": "/manager",
+  "display": "standalone",
+  "background_color": "#080604",
+  "theme_color": "#D4AF37",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/assets/logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/assets/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

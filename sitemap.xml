@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- Main Storefront Landing Page -->
+  <url>
+    <loc>https://lavazza.ct.ws/</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    
+    <!-- Flagship Brand & Product Images -->
+    <image:image>
+      <image:loc>https://lavazza.ct.ws/assets/logo-sm.webp</image:loc>
+      <image:title>شعار بن لفازا - المحمصة الإيطالية بالفيوم</image:title>
+      <image:caption>بن لفازا - علامة القهوة الإيطالية الفاخرة في محافظة الفيوم مع 4 فروع رئيسية وتوصيل منزلي فوري.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lavazza.ct.ws/assets/hero-bg.webp</image:loc>
+      <image:title>محمصة بن لفازا - حبوب بن إيطالية طازجة</image:title>
+      <image:caption>أرقى سلالات البن الأرابيكا والروبوستا المحمصة هوائياً لتقديم أفضل فنجان قهوة وكريما ذهبية.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lavazza.ct.ws/assets/products/lavazza-espresso.webp</image:loc>
+      <image:title>بن لفازا اسبريسو إيطالي</image:title>
+      <image:caption>توليفة إسبريسو إيطالية أصلية ذات رغوة مخملية ومذاق قوي وإيحاءات شوكولاتة داكنة.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lavazza.ct.ws/assets/products/colombian-coffee.webp</image:loc>
+      <image:title>بن كولومبي سوبريمو فاخر</image:title>
+      <image:caption>بن كولومبي أرابيكا صافي 100% بنكهات متوازنة وقوام ناعم بدون مرارة.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lavazza.ct.ws/assets/products/yemeni-coffee.webp</image:loc>
+      <image:title>بن يمني مطري أصلي</image:title>
+      <image:caption>الذهب البني اليمني من أعالي الجبال، نكهات ترابية معقدة وفاكهية طبيعية.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lavazza.ct.ws/assets/products/al-ameed-kuwaiti-kilo.webp</image:loc>
+      <image:title>بن العميد الكويتي الأصلي</image:title>
+      <image:caption>خلطة العميد الشهيرة بالحبهان الفاخر والمستكة، مذاق أصيل لعشاق القهوة العربي والتركي.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lavazza.ct.ws/assets/products/brazilian-santos.webp</image:loc>
+      <image:title>بن برازيلي سانتوس فاخر</image:title>
+      <image:caption>حبوب بن برازيلي كلاسيكية قوامها غني وإيحاءات مكسرات وشوكولاتة حليبية.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lavazza.ct.ws/assets/products/ethiopian-coffee.webp</image:loc>
+      <image:title>بن إثيوبي هرري وسيدامو</image:title>
+      <image:caption>أعرق سلالات القهوة الأفريقية بنكهة فاكهية ياسمينية وحموضة منعشة محبوبة.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lavazza.ct.ws/assets/products/tool-spirit-brass-large.webp</image:loc>
+      <image:title>سبرتايات نحاس أصلي ثقيل</image:title>
+      <image:caption>سبرتايات نحاسية فاخرة لتسوية فنجان القهوة على نار هادئة بطريقة الذواقة القدامى.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lavazza.ct.ws/assets/products/tool-oka-tap.webp</image:loc>
+      <image:title>ماكينات قهوة تركية سريعة</image:title>
+      <image:caption>أحدث ماكينات إعداد القهوة التركية والأوتوماتيكية للمنازل والمكاتب.</image:caption>
+    </image:image>
+  </url>
+
+</urlset>

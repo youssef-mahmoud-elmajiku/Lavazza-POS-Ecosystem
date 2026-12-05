@@ -1,0 +1,968 @@
+{
+  "beans": [
+    {
+      "name": "لفازا اسبريسو ايطالي",
+      "roast": "ايطالي",
+      "price_quarter": 450,
+      "price_half": 900,
+      "price_kilo": 1800,
+      "id": "lavazza-espresso",
+      "image": "assets/products/lavazza-espresso.webp"
+    },
+    {
+      "name": "العميد كويتي 250g",
+      "roast": "كويتي فاخر",
+      "price_quarter": 500,
+      "price_half": 1000,
+      "price_kilo": 2000,
+      "id": "al-ameed-kuwaiti-250",
+      "image": "assets/products/al-ameed-kuwaiti-250.webp"
+    },
+    {
+      "name": "العميد كويتي كيلو",
+      "roast": "وسط+فاتح",
+      "price_quarter": 300,
+      "price_half": 600,
+      "price_kilo": 1200,
+      "id": "al-ameed-kuwaiti-kilo",
+      "image": "assets/products/al-ameed-kuwaiti-kilo.webp"
+    },
+    {
+      "name": "بن كولومبي",
+      "roast": "وسط",
+      "price_quarter": 240,
+      "price_half": 480,
+      "price_kilo": 960,
+      "id": "colombian-coffee",
+      "image": "assets/products/colombian-coffee.webp"
+    },
+    {
+      "name": "اربيكا وسط",
+      "roast": "وسط",
+      "price_quarter": 180,
+      "price_half": 360,
+      "price_kilo": 720,
+      "id": "arabica-medium",
+      "image": "assets/products/arabica-medium.webp"
+    },
+    {
+      "name": "بن يمني",
+      "roast": "فاتح+وسط",
+      "price_quarter": 240,
+      "price_half": 480,
+      "price_kilo": 960,
+      "id": "yemeni-coffee",
+      "image": "assets/products/yemeni-coffee.webp"
+    },
+    {
+      "name": "بن حبشي",
+      "roast": "فاتح",
+      "price_quarter": 170,
+      "price_half": 340,
+      "price_kilo": 680,
+      "id": "ethiopian-coffee",
+      "image": "assets/products/ethiopian-coffee.webp"
+    },
+    {
+      "name": "العميد",
+      "roast": "فاتح",
+      "price_quarter": 160,
+      "price_half": 320,
+      "price_kilo": 640,
+      "id": "al-ameed-light",
+      "image": "assets/products/al-ameed-light.webp"
+    },
+    {
+      "name": "بن برازيلي",
+      "roast": "فاتح",
+      "price_quarter": 160,
+      "price_half": 320,
+      "price_kilo": 640,
+      "id": "brazilian-santos",
+      "image": "assets/products/brazilian-santos.webp"
+    },
+    {
+      "name": "بن العريس",
+      "roast": "فاتح",
+      "price_quarter": 200,
+      "price_half": 400,
+      "price_kilo": 800,
+      "id": "al-arees-coffee",
+      "image": "assets/products/al-arees-coffee.webp"
+    },
+    {
+      "name": "قهوة مختصة",
+      "roast": "فاتح",
+      "price_quarter": 250,
+      "price_half": 500,
+      "price_kilo": 1000,
+      "id": "specialty-single-origin",
+      "image": "assets/products/specialty-single-origin.webp"
+    },
+    {
+      "name": "توليفة اسبيشل",
+      "roast": "فاتح",
+      "price_quarter": 150,
+      "price_half": 300,
+      "price_kilo": 600,
+      "id": "special-blend",
+      "image": "assets/products/special-blend.webp"
+    },
+    {
+      "name": "توليفة المحل",
+      "roast": "فاتح+وسط",
+      "price_quarter": 130,
+      "price_half": 260,
+      "price_kilo": 520,
+      "id": "store-blend",
+      "image": "assets/products/store-blend.webp"
+    },
+    {
+      "name": "الكينج غامق",
+      "roast": "غامق",
+      "price_quarter": 145,
+      "price_half": 290,
+      "price_kilo": 580,
+      "id": "the-king-dark",
+      "image": "assets/products/the-king-dark.webp"
+    },
+    {
+      "name": "توليفة اسبريسو",
+      "roast": "اسبرسو",
+      "price_quarter": 170,
+      "price_half": 340,
+      "price_kilo": 680,
+      "id": "espresso-blend",
+      "image": "assets/products/espresso-blend.webp"
+    },
+    {
+      "name": "بن بندق",
+      "roast": "بندق",
+      "price_quarter": 150,
+      "price_half": 300,
+      "price_kilo": 600,
+      "id": "hazelnut-coffee",
+      "image": "assets/products/hazelnut-coffee.webp"
+    },
+    {
+      "name": "بن فرنساوي",
+      "roast": "فرنساوي",
+      "price_quarter": 125,
+      "price_half": 250,
+      "price_kilo": 500,
+      "id": "french-coffee",
+      "image": "assets/products/french-coffee.webp"
+    },
+    {
+      "name": "توليفة لفازا",
+      "roast": "توليفة",
+      "price_quarter": 220,
+      "price_half": 440,
+      "price_kilo": 880,
+      "id": "lavazza-signature-blend",
+      "image": "assets/products/lavazza-signature-blend.webp"
+    }
+  ],
+  "menu": {
+    "القهوة الساخنة - 38": [
+      {
+        "name": "قهوة لفازا تركي",
+        "price": 30
+      },
+      {
+        "name": "قهوة العميد الكويتي",
+        "price": 30
+      },
+      {
+        "name": "موكا دارك",
+        "price": 60
+      },
+      {
+        "name": "هوت شوكليت كيندر",
+        "price": 60
+      },
+      {
+        "name": "كافي مكس حليب",
+        "price": 35
+      },
+      {
+        "name": "قهوة لفازا تركي دبل",
+        "price": 35
+      },
+      {
+        "name": "قهوة شيشة تفاح",
+        "price": 25
+      },
+      {
+        "name": "موكا وايت",
+        "price": 60
+      },
+      {
+        "name": "سحلب",
+        "price": 35
+      },
+      {
+        "name": "كافي مكس بدون حليب",
+        "price": 25
+      },
+      {
+        "name": "قهوة تركي اسبيشال",
+        "price": 20
+      },
+      {
+        "name": "قهوة بشكولاته قطع",
+        "price": 35
+      },
+      {
+        "name": "لاتيه",
+        "price": 50
+      },
+      {
+        "name": "سحلب مكسرات",
+        "price": 40
+      },
+      {
+        "name": "قهوة تركي اسبيشال دبل",
+        "price": 25
+      },
+      {
+        "name": "قهوة فرنساوي",
+        "price": 35
+      },
+      {
+        "name": "فلات وايت",
+        "price": 35
+      },
+      {
+        "name": "قهوة نوتيلا",
+        "price": 35
+      },
+      {
+        "name": "قهوة تركي يمني/كولومبي",
+        "price": 30
+      },
+      {
+        "name": "قهوة بندق",
+        "price": 35
+      },
+      {
+        "name": "امريكان كوفي",
+        "price": 40
+      },
+      {
+        "name": "قهوة بندق L",
+        "price": 45
+      },
+      {
+        "name": "قهوة اسبريسو",
+        "price": 25
+      },
+      {
+        "name": "قهوة ميكس بندق شيكو لاته",
+        "price": 50
+      },
+      {
+        "name": "امريكان كوفي بلاك",
+        "price": 30
+      },
+      {
+        "name": "قهوة فرنساوي L",
+        "price": 45
+      },
+      {
+        "name": "قهوة اسبريسو دبل",
+        "price": 35
+      },
+      {
+        "name": "نسكافيه حليب",
+        "price": 40
+      },
+      {
+        "name": "هوت شوكليت كلاسيك",
+        "price": 50
+      },
+      {
+        "name": "لاتيه L",
+        "price": 45
+      },
+      {
+        "name": "قهوة ميكاتو",
+        "price": 35
+      },
+      {
+        "name": "نسكافيه بلاك",
+        "price": 30
+      },
+      {
+        "name": "هوت شوكليت نوتيلا",
+        "price": 60
+      },
+      {
+        "name": "كابتشينو L",
+        "price": 45
+      },
+      {
+        "name": "قهوة ميكاتو دبل",
+        "price": 45
+      },
+      {
+        "name": "كابتشينو",
+        "price": 50
+      },
+      {
+        "name": "هوت اوريو",
+        "price": 70
+      },
+      {
+        "name": "قهوة اريبيكا",
+        "price": 20
+      }
+    ],
+    "زبادي - 9": [
+      {
+        "name": "زبادي توت",
+        "price": 55
+      },
+      {
+        "name": "زبادي فراولة",
+        "price": 55
+      },
+      {
+        "name": "زبادي عسل",
+        "price": 50
+      },
+      {
+        "name": "زبادي مانجو",
+        "price": 55
+      },
+      {
+        "name": "زبادي بلوبيري",
+        "price": 55
+      },
+      {
+        "name": "زبادي خوخ",
+        "price": 55
+      },
+      {
+        "name": "زبادي ميكس بيري",
+        "price": 60
+      },
+      {
+        "name": "زبادي باشون",
+        "price": 55
+      },
+      {
+        "name": "زبادي راس بيري",
+        "price": 55
+      }
+    ],
+    "ميلك شيك - 9": [
+      {
+        "name": "ميلك شوكليت",
+        "price": 50
+      },
+      {
+        "name": "ميلك فانليا",
+        "price": 50
+      },
+      {
+        "name": "ميلك مانجو",
+        "price": 50
+      },
+      {
+        "name": "ميلك فراولة",
+        "price": 50
+      },
+      {
+        "name": "ميلك موز",
+        "price": 50
+      },
+      {
+        "name": "ميلك بلو بيري",
+        "price": 55
+      },
+      {
+        "name": "ميلك اوريو",
+        "price": 60
+      },
+      {
+        "name": "ميلك نوتيلا",
+        "price": 60
+      },
+      {
+        "name": "ميلك لوتس",
+        "price": 65
+      }
+    ],
+    "أدوات - 18": [
+      {
+        "name": "اوكه صغير",
+        "price": 300
+      },
+      {
+        "name": "اوكه كبيره",
+        "price": 350
+      },
+      {
+        "name": "اوكه حنفيه",
+        "price": 450
+      },
+      {
+        "name": "اوكه 2 حنفيه",
+        "price": 550
+      },
+      {
+        "name": "اوكه يد خشب",
+        "price": 500
+      },
+      {
+        "name": "كنكه خفيفه 2",
+        "price": 90
+      },
+      {
+        "name": "كنكه خفيفه 1",
+        "price": 80
+      },
+      {
+        "name": "كنكه المونيوم",
+        "price": 25
+      },
+      {
+        "name": "كنكه محمله",
+        "price": 140
+      },
+      {
+        "name": "كنكه محمله 3",
+        "price": 170
+      },
+      {
+        "name": "سبرتايه كبيره",
+        "price": 300
+      },
+      {
+        "name": "سبرتايه نحاس ك",
+        "price": 250
+      },
+      {
+        "name": "سبرتايه نحاس ص",
+        "price": 200
+      },
+      {
+        "name": "سبرتايه ملونه",
+        "price": 100
+      },
+      {
+        "name": "سبرتايه لفازا صغير",
+        "price": 450
+      },
+      {
+        "name": "سبرتايه لفازا كبير",
+        "price": 650
+      },
+      {
+        "name": "سبرتايه زجاج",
+        "price": 400
+      },
+      {
+        "name": "سبرتايه سفيه",
+        "price": 750
+      }
+    ],
+    "شاي - 8": [
+      {
+        "name": "شاي",
+        "price": 10
+      },
+      {
+        "name": "يانسون",
+        "price": 15
+      },
+      {
+        "name": "كركديه",
+        "price": 15
+      },
+      {
+        "name": "شاي اخضر",
+        "price": 15
+      },
+      {
+        "name": "نعناع",
+        "price": 15
+      },
+      {
+        "name": "شاي بحليب",
+        "price": 30
+      },
+      {
+        "name": "هوت سيدر",
+        "price": 40
+      },
+      {
+        "name": "اعشاب",
+        "price": 15
+      }
+    ],
+    "سناكس - 25": [
+      {
+        "name": "طبق مكسرات",
+        "price": 60
+      },
+      {
+        "name": "كيك دور",
+        "price": 15
+      },
+      {
+        "name": "بسكويت اكشن",
+        "price": 10
+      },
+      {
+        "name": "رولانا",
+        "price": 10
+      },
+      {
+        "name": "ماكس وان",
+        "price": 5
+      },
+      {
+        "name": "بسكويت شاي",
+        "price": 10
+      },
+      {
+        "name": "لمبادا 5",
+        "price": 5
+      },
+      {
+        "name": "لمبادا حلوه",
+        "price": 15
+      },
+      {
+        "name": "لمبادا 10",
+        "price": 10
+      },
+      {
+        "name": "كوفرتينا",
+        "price": 15
+      },
+      {
+        "name": "شوجر",
+        "price": 5
+      },
+      {
+        "name": "مولتو",
+        "price": 10
+      },
+      {
+        "name": "روز",
+        "price": 10
+      },
+      {
+        "name": "جولد",
+        "price": 5
+      },
+      {
+        "name": "ترند",
+        "price": 25
+      },
+      {
+        "name": "شاتو",
+        "price": 25
+      },
+      {
+        "name": "ويفر",
+        "price": 10
+      },
+      {
+        "name": "باتيه يامي",
+        "price": 15
+      },
+      {
+        "name": "كيك رول",
+        "price": 10
+      },
+      {
+        "name": "شيبسي",
+        "price": 10
+      },
+      {
+        "name": "منديل سحب",
+        "price": 25
+      },
+      {
+        "name": "منديل جيب",
+        "price": 3
+      },
+      {
+        "name": "شاي الغزلين",
+        "price": 130
+      },
+      {
+        "name": "الغزلين فتله",
+        "price": 150
+      },
+      {
+        "name": "احمد تي",
+        "price": 150
+      }
+    ],
+    "تمور وعسل - 28": [
+      {
+        "name": "تمر خلاص القصيم",
+        "price": 150
+      },
+      {
+        "name": "تمر سكرى",
+        "price": 180
+      },
+      {
+        "name": "تمر الشروق لوز",
+        "price": 140
+      },
+      {
+        "name": "الشروق كاجو",
+        "price": 150
+      },
+      {
+        "name": "كاجو ولوز",
+        "price": 170
+      },
+      {
+        "name": "تمر النور 5",
+        "price": 5
+      },
+      {
+        "name": "الشروق 10",
+        "price": 10
+      },
+      {
+        "name": "النور 2ك",
+        "price": 160
+      },
+      {
+        "name": "النور 1ك",
+        "price": 75
+      },
+      {
+        "name": "النور نصف ك",
+        "price": 60
+      },
+      {
+        "name": "النور شكولاته",
+        "price": 5
+      },
+      {
+        "name": "تمر لوز 3",
+        "price": 3
+      },
+      {
+        "name": "تمر بالمكسرات",
+        "price": 15
+      },
+      {
+        "name": "الخليل بسمسم",
+        "price": 10
+      },
+      {
+        "name": "الخليل لوز",
+        "price": 15
+      },
+      {
+        "name": "لوز النور صغير",
+        "price": 75
+      },
+      {
+        "name": "معمول ابو عوف",
+        "price": 10
+      },
+      {
+        "name": "معمول كبير",
+        "price": 10
+      },
+      {
+        "name": "عسل ساده 2ك",
+        "price": 260
+      },
+      {
+        "name": "عسل نصف",
+        "price": 70
+      },
+      {
+        "name": "رحيق 1ك",
+        "price": 130
+      },
+      {
+        "name": "رحيق نصف ك",
+        "price": 70
+      },
+      {
+        "name": "مكسرات صغير",
+        "price": 120
+      },
+      {
+        "name": "مكسرات كبير",
+        "price": 150
+      },
+      {
+        "name": "عسل صقر",
+        "price": 560
+      },
+      {
+        "name": "زيت 1/8",
+        "price": 90
+      },
+      {
+        "name": "زيت 1/4",
+        "price": 140
+      }
+    ],
+    "عصائر - 12": [
+      {
+        "name": "ليمون نعناع",
+        "price": 30
+      },
+      {
+        "name": "افوكادو",
+        "price": 120
+      },
+      {
+        "name": "مانجو خوخ",
+        "price": 80
+      },
+      {
+        "name": "كيوي",
+        "price": 75
+      },
+      {
+        "name": "مانجو كيوي",
+        "price": 100
+      },
+      {
+        "name": "مانجو",
+        "price": 50
+      },
+      {
+        "name": "فراولة",
+        "price": 50
+      },
+      {
+        "name": "جوافة",
+        "price": 50
+      },
+      {
+        "name": "موز بحليب",
+        "price": 50
+      },
+      {
+        "name": "بطيخ",
+        "price": 50
+      },
+      {
+        "name": "فلوريد",
+        "price": 70
+      },
+      {
+        "name": "ليمون",
+        "price": 25
+      }
+    ],
+    "غازية - 15": [
+      {
+        "name": "توست",
+        "price": 20
+      },
+      {
+        "name": "بيبسي",
+        "price": 20
+      },
+      {
+        "name": "كودرد كبير",
+        "price": 90
+      },
+      {
+        "name": "شوبس",
+        "price": 25
+      },
+      {
+        "name": "كودرد صغير",
+        "price": 60
+      },
+      {
+        "name": "فيروز",
+        "price": 25
+      },
+      {
+        "name": "راني",
+        "price": 25
+      },
+      {
+        "name": "جهينه",
+        "price": 15
+      },
+      {
+        "name": "استنج",
+        "price": 20
+      },
+      {
+        "name": "بريل",
+        "price": 25
+      },
+      {
+        "name": "فيوري",
+        "price": 25
+      },
+      {
+        "name": "في كولا",
+        "price": 25
+      },
+      {
+        "name": "ريد بول",
+        "price": 60
+      },
+      {
+        "name": "مياه",
+        "price": 10
+      },
+      {
+        "name": "ثلج",
+        "price": 5
+      }
+    ],
+    "آيس كوفي - 6": [
+      {
+        "name": "كلاسيك",
+        "price": 65
+      },
+      {
+        "name": "فليفر",
+        "price": 65
+      },
+      {
+        "name": "فريتشينو",
+        "price": 80
+      },
+      {
+        "name": "فريتشينو فليفر",
+        "price": 65
+      },
+      {
+        "name": "فريتشينو موكا",
+        "price": 80
+      },
+      {
+        "name": "اسبنش لاتيه",
+        "price": 85
+      }
+    ],
+    "موخيتو - 9": [
+      {
+        "name": "هامر هيد",
+        "price": 80
+      },
+      {
+        "name": "ريدبول كلاسيك",
+        "price": 80
+      },
+      {
+        "name": "ريدبول بطيخ",
+        "price": 80
+      },
+      {
+        "name": "بلو بيري",
+        "price": 80
+      },
+      {
+        "name": "كيوي",
+        "price": 80
+      },
+      {
+        "name": "ميكس بيري",
+        "price": 80
+      },
+      {
+        "name": "فراولة",
+        "price": 80
+      },
+      {
+        "name": "اناناس",
+        "price": 80
+      },
+      {
+        "name": "كلاسك",
+        "price": 55
+      }
+    ],
+    "سموزي - 9": [
+      {
+        "name": "ميكس توت",
+        "price": 60
+      },
+      {
+        "name": "مانجو",
+        "price": 50
+      },
+      {
+        "name": "توت",
+        "price": 50
+      },
+      {
+        "name": "بطيخ",
+        "price": 50
+      },
+      {
+        "name": "كيوي",
+        "price": 65
+      },
+      {
+        "name": "جوافه",
+        "price": 50
+      },
+      {
+        "name": "فراولة",
+        "price": 50
+      },
+      {
+        "name": "ليمون نعناع",
+        "price": 50
+      },
+      {
+        "name": "ليمون",
+        "price": 30
+      }
+    ]
+  },
+  "branches": [
+    {
+      "id": 1,
+      "name": "فرع الدائري (دخلة ابشواي السياحي)",
+      "address": "الطريق الدائري - دخلة ابشواي السياحي - الفيوم",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=الطريق+الدائري+دخلة+ابشواي+السياحي+الفيوم",
+      "phone": "01012706862"
+    },
+    {
+      "id": 2,
+      "name": "فرع الدائري (كريستال بلاس)",
+      "address": "الطريق الدائري - قبل قاعة كريستال بلاس - الفيوم",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=الطريق+الدائري+قاعة+كريستال+بلاس+الفيوم",
+      "phone": "01012706862"
+    },
+    {
+      "id": 3,
+      "name": "فرع الكيمان",
+      "address": "الكيمان - أمام موقف سنهور - الفيوم",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=الكيمان+موقف+سنهور+الفيوم",
+      "phone": "01012706862"
+    },
+    {
+      "id": 4,
+      "name": "فرع دمو",
+      "address": "دمو - أمام البريد - الفيوم",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=دمو+امام+البريد+الفيوم",
+      "phone": "01012706862"
+    }
+  ],
+  "contacts": {
+    "whatsapp_orders": "201018215013",
+    "whatsapp_wholesale": "201012706862",
+    "phone_support": "01012706862",
+    "facebook": "https://www.facebook.com/share/1C1fCixvAo/?mibextid=wwXIfr"
+  }
+}

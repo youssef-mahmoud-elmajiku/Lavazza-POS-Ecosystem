@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>بن لفازا | نظام الكاشير ونقاط البيع الاحترافي - Elmajiku Code POS</title>
+  <!-- Google Fonts: Cairo & Readex Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pos.css">
+  <link rel="stylesheet" href="/receipt.css">
+</head>
+<body class="pos-body">
+
+  <!-- ================= TOP APP BAR ================= -->
+  <header class="pos-header">
+    <div class="header-brand">
+      <div class="brand-logo-container">
+        <img src="/assets/logo.jpg" alt="Lavazza" class="brand-logo" onerror="this.src='../assets/logo.jpg'">
+      </div>
+      <div class="brand-text">
+        <h1 class="brand-title">بن لفازا <span>LAVAZZA</span></h1>
+        <p class="brand-subtitle">نظام الكاشير السحابي الموحد • <span id="headerCompanyBrand">ملوك القهوة</span></p>
+      </div>
+    </div>
+
+    <!-- Active Shift & Cashier Badge -->
+    <div class="header-info-pills">
+      <div class="info-pill shift-pill" id="shiftPill" title="الشيفت الحالي">
+        <span class="pill-dot active" id="shiftStatusDot"></span>
+        <span class="pill-label">الشيفت:</span>
+        <strong id="headerShiftNum">#7</strong>
+      </div>
+      <div class="info-pill user-pill" title="المستخدم الحالي والصلاحية">
+        <span class="pill-icon">👤</span>
+        <span class="pill-label">الكاشير:</span>
+        <strong id="headerCashierName">---</strong>
+        <span id="headerUserRole" class="role-badge-pill">غير مسجل</span>
+      </div>
+      <div class="info-pill branch-pill" title="الفرع المرتبط بهذا الجهاز">
+        <span class="pill-icon">📍</span>
+        <strong id="headerBranch">جاري التحميل...</strong>
+      </div>
+      <div class="info-pill hub-pill" id="hubSyncHeaderPill" title="حالة الربط اللحظي مع السيرفر المركزي">
+        <span class="hub-dot offline" id="hubHeaderDot"></span>
+        <span id="hubHeaderText">فحص المركز...</span>
+        <span class="outbox-mini hidden" id="hubOutboxMini">0</span>
+      </div>
+      <button class="header-mini-btn hidden" id="btnOpenAuditModal" type="button" title="سجل الرقابة والأحداث">📜 الرقابة</button>
+      <button class="header-mini-btn lock-btn" id="btnLockPos" type="button" title="قفل الشاشة / تبديل الموظف">🔒 تبديل</button>
+      <div class="info-pill station-pill" title="رقم نقطة البيع">
+        <span class="pill-icon">🖥️</span>
+        <strong id="headerStation">WS-01</strong>
+      </div>
+      <div class="info-pill web-orders-pill hidden" id="webOrdersPill" title="طلبات جديدة من الموقع">
+        <span class="pill-dot active" style="background:var(--color-info); box-shadow: 0 0 8px var(--color-info);"></span>
+        <span class="pill-label">أوردرات الويب:</span>
+        <strong id="webOrdersCountBadge" style="color:var(--color-info);">0</strong>
+      </div>
+    </div>
+
+    <!-- Live Digital Clock -->
+    <div class="header-clock">
+      <div class="clock-time" id="digitalClockTime">--:--:--</div>
+      <div class="clock-date" id="digitalClockDate">--/--/----</div>
+    </div>
+
+    <!-- Header Actions (Sound, Fullscreen, Held Orders) -->
+    <div class="header-actions">
+      <button class="hdr-btn held-btn" id="btnHeldOrders" title="الفواتير المعلقة (F7)">
+        <span class="hdr-btn-icon">⏸️</span>
+        <span class="hdr-btn-text">المعلقة</span>
+        <span class="held-count-badge" id="heldCountBadge">0</span>
+      </button>
+      <button class="hdr-btn" id="btnToggleSound" title="تشغيل/كتم الصوت">
+        <span id="soundIcon">🔊</span>
+      </button>
+      <button class="hdr-btn" id="btnToggleFullscreen" title="ملء الشاشة (F11)">
+        <span>⛶</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN APP NAVIGATION ================= -->
+  <nav class="pos-navbar">
+    <div class="nav-tabs-container">
+      <button class="nav-tab active" data-tab="takeaway" id="tabNavTakeaway">
+        <span class="tab-icon">☕</span>
+        <span class="tab-title">التيك أواي</span>
+        <span class="tab-shortcut">F1</span>
+      </button>
+      <button class="nav-tab" data-tab="hall" id="tabNavHall">
+        <span class="tab-icon">🍽️</span>
+        <span class="tab-title">الصالة والطاولات</span>
+        <span class="tab-shortcut">F2</span>
+      </button>
+      <button class="nav-tab" data-tab="delivery" id="tabNavDelivery">
+        <span class="tab-icon">🛵</span>
+        <span class="tab-title">الدليفري الجديد</span>
+        <span class="tab-shortcut">F3</span>
+      </button>
+      <button class="nav-tab" data-tab="delivery-tracking" id="tabNavTracking">
+        <span class="tab-icon">📋</span>
+        <span class="tab-title">متابعة الطيارين</span>
+        <span class="tab-shortcut">F4</span>
+      </button>
+      <button class="nav-tab" data-tab="quick-numpad" id="tabNavNumpad">
+        <span class="tab-icon">🔢</span>
+        <span class="tab-title">بون سريع / كيباد</span>
+        <span class="tab-shortcut">F5</span>
+      </button>
+      <button class="nav-tab" data-tab="shift-mgr" id="tabNavShift">
+        <span class="tab-icon">💵</span>
+        <span class="tab-title">الخزينة والشيفت</span>
+      </button>
+      <button class="nav-tab" data-tab="history" id="tabNavHistory">
+        <span class="tab-icon">📊</span>
+        <span class="tab-title">سجل المبيعات</span>
+      </button>
+      <button class="nav-tab" data-tab="settings" id="tabNavSettings">
+        <span class="tab-icon">⚙️</span>
+        <span class="tab-title">الإعدادات والدليفري</span>
+      </button>
+    </div>
+    <div class="navbar-dev-badge" title="شركة ماجيكو كود للبرمجيات">
+      <span>⚡ برمجة:</span>
+      <strong id="navDevCompany">Elmajiku Code</strong>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN SPLIT WORKSPACE ================= -->
+  <main class="pos-workspace">
+
+    <!-- ================= RIGHT PANEL: ACTIVE BILL / INVOICE ================= -->
+    <aside class="pos-bill-panel">
+      <!-- Bill Header -->
+      <div class="bill-header">
+        <div class="bill-title-row">
+          <div class="bill-check-badge">
+            <span>رقم الشيك</span>
+            <strong id="activeCheckNumber">#242</strong>
+          </div>
+          <div class="bill-type-badge takeaway" id="activeOrderTypeBadge">
+            <span id="activeOrderTypeIcon">☕</span>
+            <span id="activeOrderTypeText">تيك أواي</span>
+          </div>
+          <button class="bill-clear-btn" id="btnClearBill" title="تفريغ الفاتورة">
+            <span>🗑️ مسح</span>
+          </button>
+        </div>
+
+        <!-- Bill Meta Details (Customer / Table Info) -->
+        <div class="bill-meta-info" id="billMetaInfo">
+          <div class="meta-line meta-customer" id="billMetaCustomer">
+            <span class="meta-label">العميل:</span>
+            <span class="meta-val" id="billCustomerVal">زبون نقدي</span>
+          </div>
+          <div class="meta-line meta-table hidden" id="billMetaTable">
+            <span class="meta-label">الطاولة:</span>
+            <span class="meta-val" id="billTableVal">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bill Items List (Scrollable) -->
+      <div class="bill-items-container" id="billItemsContainer">
+        <!-- Empty Bill Placeholder -->
+        <div class="bill-empty-state" id="billEmptyState">
+          <div class="empty-icon">☕</div>
+          <h3>الفاتورة فارغة</h3>
+          <p>اختر الأصناف من القائمة أو امسح الباركود لإضافتها مباشرة</p>
+        </div>
+        <!-- Dynamic list of items will render here -->
+        <div class="bill-items-list" id="billItemsList"></div>
+      </div>
+
+      <!-- Bill Totals & Calculation Box -->
+      <div class="bill-summary-card">
+        <div class="summary-row">
+          <span class="sum-label">عدد الأصناف:</span>
+          <span class="sum-value" id="sumItemsCount">0</span>
+        </div>
+        <div class="summary-row">
+          <span class="sum-label">الإجمالي الفرعي:</span>
+          <span class="sum-value"><strong id="sumSubtotal">0.00</strong> ج.م</span>
+        </div>
+        <div class="summary-row discount-row">
+          <span class="sum-label">
+            الخصم:
+            <button class="sum-inline-btn" id="btnOpenDiscount" title="إضافة خصم">%</button>
+          </span>
+          <span class="sum-value text-discount"><strong id="sumDiscount">-0.00</strong> ج.م</span>
+        </div>
+        <div class="summary-row delivery-row hidden" id="sumDeliveryRow">
+          <span class="sum-label">خدمة التوصيل:</span>
+          <span class="sum-value"><strong id="sumDelivery">0.00</strong> ج.م</span>
+        </div>
+        <div class="summary-row tax-row hidden" id="sumTaxRow">
+          <span class="sum-label">ضريبة القيمة المضافة:</span>
+          <span class="sum-value"><strong id="sumTax">0.00</strong> ج.م</span>
+        </div>
+
+        <!-- Grand Total Glowing Banner -->
+        <div class="grand-total-banner">
+          <div class="banner-title">المطلوب سداده</div>
+          <div class="banner-amount">
+            <span class="curr">ج.م</span>
+            <span class="amount" id="sumGrandTotal">0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Payment & Change Due Row -->
+      <div class="tender-quick-box">
+        <div class="tender-input-row">
+          <label for="inputPaidCash">المدفوع نقداً:</label>
+          <div class="tender-input-wrap">
+            <input type="number" id="inputPaidCash" class="tender-input" placeholder="0.00" min="0" step="1">
+            <span class="tender-curr">ج.م</span>
+          </div>
+          <div class="change-due-wrap">
+            <span class="change-label">الباقي:</span>
+            <strong class="change-val" id="textChangeDue">0.00 ج.م</strong>
+          </div>
+        </div>
+
+        <!-- Split Payment Row (Visible only when method == 'split') -->
+        <div class="split-payment-row hidden" id="splitPaymentBox">
+          <div class="split-field">
+            <label>نقدي (كاش):</label>
+            <input type="number" id="inputSplitCash" class="tender-input" placeholder="0" min="0" step="1">
+          </div>
+          <div class="split-field">
+            <label>فيزا / شبكة:</label>
+            <input type="number" id="inputSplitCard" class="tender-input" placeholder="0" min="0" step="1">
+          </div>
+        </div>
+
+        <!-- Quick Cash Bills Chips -->
+        <div class="quick-cash-chips">
+          <button class="cash-chip" data-val="exact">بالضبط</button>
+          <button class="cash-chip" data-val="20">20 ج.م</button>
+          <button class="cash-chip" data-val="50">50 ج.م</button>
+          <button class="cash-chip" data-val="100">100 ج.م</button>
+          <button class="cash-chip" data-val="200">200 ج.م</button>
+        </div>
+      </div>
+
+      <!-- Payment Methods Selector -->
+      <div class="payment-method-tabs">
+        <button class="pay-tab active" data-method="cash">
+          <span>💵 كاش (F8)</span>
+        </button>
+        <button class="pay-tab" data-method="card">
+          <span>💳 فيزا (F9)</span>
+        </button>
+        <button class="pay-tab" data-method="wallet">
+          <span>📱 محفظة</span>
+        </button>
+        <button class="pay-tab" data-method="split">
+          <span>🔀 مجزأ</span>
+        </button>
+      </div>
+
+      <!-- Action Buttons Bar -->
+      <div class="bill-action-buttons">
+        <button class="btn-checkout primary" id="btnCheckout" title="دفع الفاتورة وطباعة البون (F12)">
+          <div class="btn-main-label">
+            <span class="action-icon">🖨️</span>
+            <span id="btnCheckoutText">دفع وطباعة الفاتورة</span>
+          </div>
+          <span class="key-tag">F12</span>
+        </button>
+
+        <button class="btn-action save-table-btn hidden" id="btnSaveTableOrder" title="حفظ الأصناف على الطاولة بدون تحصيل الحساب الآن">
+          <span>🍽️ حفظ الطلب على الطاولة (بدون تقفيل)</span>
+        </button>
+
+        <div class="secondary-actions-row">
+          <button class="btn-action bar-ticket" id="btnPrintBarTicket" title="طباعة بون المطبخ/البار (F10)">
+            <span>☕ بون البار (F10)</span>
+          </button>
+          <button class="btn-action hold-bill" id="btnHoldBill" title="تعليق الفاتورة (F6)">
+            <span>⏸️ تعليق (F6)</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= LEFT PANEL: CATALOG & OPERATIONAL WORKSPACE ================= -->
+    <section class="pos-content-panel">
+
+      <!-- ================= TAB 1: TAKEAWAY & CATALOG ================= -->
+      <div class="tab-pane active" id="pane-takeaway">
+
+        <!-- Upper Operational Toolbar -->
+        <div class="catalog-toolbar">
+          <!-- Main Groups Switcher (بن / مشروبات / ماركت / الكل) -->
+          <div class="main-group-switcher">
+            <button class="group-btn active" data-group="drinks">
+              <span class="grp-icon">☕</span>
+              <span class="grp-text">مشروبات وكافيه</span>
+            </button>
+            <button class="group-btn" data-group="beans">
+              <span class="grp-icon">🫘</span>
+              <span class="grp-text">بن ومطاحن</span>
+            </button>
+            <button class="group-btn" data-group="market">
+              <span class="grp-icon">🍯</span>
+              <span class="grp-text">ماركت وأدوات</span>
+            </button>
+            <button class="group-btn" data-group="favorites">
+              <span class="grp-icon">⭐</span>
+              <span class="grp-text">الأكثر طلباً</span>
+            </button>
+          </div>
+
+          <!-- Instant Search Box -->
+          <div class="search-box-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="inputProductSearch" class="search-input" placeholder="ابحث باسم الصنف، أو امسح الباركود مباشرة... (Ctrl+F)" autofocus autocomplete="off">
+            <button class="clear-search-btn" id="btnClearSearch" title="مسح">✕</button>
+          </div>
+        </div>
+
+        <!-- Subcategories Horizontal Carousel Pills -->
+        <div class="subcategories-pills-bar" id="subcategoriesBar">
+          <!-- Dynamically populated subcategory chips -->
+        </div>
+
+        <!-- Product Cards Grid Container -->
+        <div class="products-grid-scroll">
+          <div class="products-grid" id="productsGrid">
+            <!-- Dynamic product cards will be rendered here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 2: DINE-IN & TABLES ================= -->
+      <div class="tab-pane" id="pane-hall">
+        <div class="hall-toolbar">
+          <div class="hall-sections-filter" id="hallSectionsFilter">
+            <button class="section-chip active" data-section="all">جميع الطاولات</button>
+            <button class="section-chip" data-section="الصالة الرئيسية">الصالة الرئيسية</button>
+            <button class="section-chip" data-section="الصالة العلوية">الصالة العلوية (A, B, C)</button>
+            <button class="section-chip" data-section="التراس الخارجي">التراس الخارجي</button>
+            <button class="section-chip" data-section="ركن VIP">ركن VIP</button>
+          </div>
+
+          <div class="hall-actions">
+            <button class="hall-btn" id="btnTransferTable">
+              <span>🔄 تحويل طاولة</span>
+            </button>
+            <button class="hall-btn" id="btnGuestCheck">
+              <span>🧾 طباعة شيك ضيافة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tables Floor Grid -->
+        <div class="tables-grid-scroll">
+          <div class="tables-grid" id="tablesGrid">
+            <!-- Dynamic table cards render here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 3: NEW DELIVERY ================= -->
+      <div class="tab-pane" id="pane-delivery">
+        <div class="delivery-creation-view">
+          <div class="delivery-form-card">
+            <h2 class="form-title">
+              <span>🛵 تسجيل طلب دليفري جديد</span>
+            </h2>
+
+            <div class="form-grid">
+              <!-- Customer Phone with Auto-search -->
+              <div class="form-field field-phone">
+                <label>رقم موبايل العميل <span class="req">*</span></label>
+                <div class="input-with-action">
+                  <input type="tel" id="delivCustomerPhone" placeholder="01xxxxxxxxx" class="pos-form-input" autocomplete="off">
+                  <button type="button" class="field-btn" id="btnLookupPhone">بحث 🔍</button>
+                </div>
+                <!-- Customer Suggestions Dropdown -->
+                <div class="cust-suggestions hidden" id="custSuggestionsList"></div>
+              </div>
+
+              <!-- Customer Name -->
+              <div class="form-field">
+                <label>اسم العميل <span class="req">*</span></label>
+                <input type="text" id="delivCustomerName" placeholder="الاسم ثلاثي" class="pos-form-input">
+              </div>
+
+              <!-- Delivery Zone & Fee -->
+              <div class="form-field">
+                <label>المنطقة / الحي بالفيوم</label>
+                <select id="delivZoneSelect" class="pos-form-select">
+                  <option value="15" data-zone="المسلة">ميدان المسلة (15 ج.م)</option>
+                  <option value="15" data-zone="لطف الله">حي لطف الله (15 ج.م)</option>
+                  <option value="20" data-zone="الجامعة">منطقة الجامعة وكيمان فارس (20 ج.م)</option>
+                  <option value="25" data-zone="دمو">قرية دمو والمدينة الصناعية (25 ج.م)</option>
+                  <option value="20" data-zone="النويري">النويري والسلخانة (20 ج.م)</option>
+                  <option value="20" data-zone="دله">منطقة دله وبطرس (20 ج.م)</option>
+                  <option value="30" data-zone="قحافة">قحافة والسنترال (30 ج.م)</option>
+                  <option value="custom" data-zone="أخرى">منطقة أخرى (تحديد يدوي)</option>
+                </select>
+              </div>
+
+              <!-- Delivery Fee Manual -->
+              <div class="form-field">
+                <label>قيمة خدمة التوصيل</label>
+                <input type="number" id="delivFeeInput" value="15" min="0" class="pos-form-input">
+              </div>
+
+              <!-- Customer Address -->
+              <div class="form-field full-width">
+                <label>العنوان بالتفصيل (الشارع، العمارة، الدور، الشقة) <span class="req">*</span></label>
+                <input type="text" id="delivCustomerAddress" placeholder="الشارع، رقم العقار، علامة مميزة..." class="pos-form-input">
+              </div>
+
+              <!-- Driver Assignment -->
+              <div class="form-field">
+                <label>تعيين طيار الدليفري (اختياري)</label>
+                <select id="delivCourierSelect" class="pos-form-select">
+                  <option value="">بدون تعيين حالياً (تجهيز أولاً)</option>
+                </select>
+              </div>
+
+              <!-- Notes -->
+              <div class="form-field">
+                <label>ملاحظات التوصيل / البار</label>
+                <input type="text" id="delivNotes" placeholder="مثال: الباب الخلفي، الاتصال عند الوصول..." class="pos-form-input">
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions-bar">
+              <button class="btn-delivery-start" id="btnStartDeliveryOrder">
+                <span>تثبيت بيانات العميل واختيار المنتجات ➔</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 4: DELIVERY DISPATCH & TRACKING ================= -->
+      <div class="tab-pane" id="pane-delivery-tracking">
+        <div class="dispatch-header-bar">
+          <div class="dispatch-title">
+            <h3>متابعة طلبات الدليفري وتوزيع الطيارين</h3>
+            <span class="active-count-tag" id="dispatchTotalOrdersBadge">0 طلبات نشطة</span>
+          </div>
+
+          <div class="dispatch-couriers-quick" id="couriersQuickPills">
+            <!-- Courier status pills -->
+          </div>
+        </div>
+
+        <!-- Dispatch Kanban Board -->
+        <div class="dispatch-kanban-board">
+          <!-- Lane 1: Preparing -->
+          <div class="dispatch-lane lane-preparing">
+            <div class="lane-header">
+              <span class="lane-dot yellow"></span>
+              <h4>1. قيد التجهيز في البار</h4>
+              <span class="lane-count" id="countLanePreparing">0</span>
+            </div>
+            <div class="lane-cards-list" id="laneListPreparing"></div>
+          </div>
+
+          <!-- Lane 2: Ready for Courier -->
+          <div class="dispatch-lane lane-ready">
+            <div class="lane-header">
+              <span class="lane-dot orange"></span>
+              <h4>2. جاهز بانتظار الطيار</h4>
+              <span class="lane-count" id="countLaneReady">0</span>
+            </div>
+            <div class="lane-cards-list" id="laneListReady"></div>
+          </div>
+
+          <!-- Lane 3: Out with Courier -->
+          <div class="dispatch-lane lane-delivering">
+            <div class="lane-header">
+              <span class="lane-dot blue"></span>
+              <h4>3. في الطريق مع الطيار</h4>
+              <span class="lane-count" id="countLaneDelivering">0</span>
+            </div>
+            <div class="lane-cards-list" id="laneListDelivering"></div>
+          </div>
+
+          <!-- Lane 4: Delivered -->
+          <div class="dispatch-lane lane-completed">
+            <div class="lane-header">
+              <span class="lane-dot green"></span>
+              <h4>4. تم التوصيل والتحصيل</h4>
+              <span class="lane-count" id="countLaneCompleted">0</span>
+            </div>
+            <div class="lane-cards-list" id="laneListCompleted"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 5: QUICK NUMPAD / VOUCHER ================= -->
+      <div class="tab-pane" id="pane-quick-numpad">
+        <div class="numpad-view-container">
+          <div class="numpad-card">
+            <div class="numpad-screen">
+              <span class="screen-label">قيمة البون السريع:</span>
+              <div class="screen-display">
+                <span class="screen-curr">ج.م</span>
+                <span class="screen-digits" id="numpadDisplay">0</span>
+              </div>
+              <input type="text" id="numpadItemName" class="numpad-note-input" placeholder="وصف الصنف (اختياري: قهوة مخصوصة، بون نقدي...)">
+            </div>
+
+            <!-- Preset Quick Amount Chips -->
+            <div class="numpad-presets">
+              <button class="numpad-preset-btn" data-val="15">15 ج.م</button>
+              <button class="numpad-preset-btn" data-val="20">20 ج.م</button>
+              <button class="numpad-preset-btn" data-val="25">25 ج.م</button>
+              <button class="numpad-preset-btn" data-val="30">30 ج.م</button>
+              <button class="numpad-preset-btn" data-val="35">35 ج.م</button>
+              <button class="numpad-preset-btn" data-val="50">50 ج.م</button>
+              <button class="numpad-preset-btn" data-val="75">75 ج.م</button>
+              <button class="numpad-preset-btn" data-val="100">100 ج.م</button>
+            </div>
+
+            <!-- Touch Numpad Grid (0-9, C, Enter) -->
+            <div class="numpad-grid">
+              <button class="num-key" data-key="7">7</button>
+              <button class="num-key" data-key="8">8</button>
+              <button class="num-key" data-key="9">9</button>
+              <button class="num-key key-clear" data-key="clear">C</button>
+
+              <button class="num-key" data-key="4">4</button>
+              <button class="num-key" data-key="5">5</button>
+              <button class="num-key" data-key="6">6</button>
+              <button class="num-key key-back" data-key="back">⌫</button>
+
+              <button class="num-key" data-key="1">1</button>
+              <button class="num-key" data-key="2">2</button>
+              <button class="num-key" data-key="3">3</button>
+              <button class="num-key key-enter" data-key="enter">
+                <span>Enter</span>
+                <small>إضافة للفاتورة</small>
+              </button>
+
+              <button class="num-key" data-key="0">0</button>
+              <button class="num-key" data-key="00">00</button>
+              <button class="num-key" data-key=".">.</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 6: SHIFT & DRAWER MANAGEMENT ================= -->
+      <div class="tab-pane" id="pane-shift-mgr">
+        <div class="shift-mgr-container">
+          <div class="shift-dashboard-grid">
+            <!-- Shift Header & Status Card -->
+            <div class="shift-card shift-overview">
+              <h3>بيانات الشيفت النشط</h3>
+              <div class="shift-stats-rows">
+                <div class="shift-stat-item">
+                  <span class="lbl">رقم الشيفت:</span>
+                  <strong id="shiftViewNum">#7</strong>
+                </div>
+                <div class="shift-stat-item">
+                  <span class="lbl">الكاشير المسؤول:</span>
+                  <strong id="shiftViewCashier">علي</strong>
+                </div>
+                <div class="shift-stat-item">
+                  <span class="lbl">وقت بداية الشيفت:</span>
+                  <strong id="shiftViewOpenedAt">--:--</strong>
+                </div>
+                <div class="shift-stat-item">
+                  <span class="lbl">عدد الفواتير المنفذة:</span>
+                  <strong id="shiftViewOrdersCount">0</strong>
+                </div>
+              </div>
+
+              <!-- Cash Reconciliation Box -->
+              <div class="shift-money-summary">
+                <div class="money-line">
+                  <span>رصيد الافتتاح (عهدة الدرج):</span>
+                  <strong id="shiftViewOpeningCash">0.00 ج.م</strong>
+                </div>
+                <div class="money-line">
+                  <span>مبيعات نقدي (كاش):</span>
+                  <strong class="text-success" id="shiftViewCashSales">+0.00 ج.م</strong>
+                </div>
+                <div class="money-line">
+                  <span>مبيعات شبكة (فيزا):</span>
+                  <strong id="shiftViewCardSales">0.00 ج.م</strong>
+                </div>
+                <div class="money-line">
+                  <span>مبيعات محفظة إلكترونية:</span>
+                  <strong class="text-info" id="shiftViewWalletSales">0.00 ج.م</strong>
+                </div>
+                <div class="money-line">
+                  <span>إجمالي المصروفات النثرية:</span>
+                  <strong class="text-danger" id="shiftViewExpenses">-0.00 ج.م</strong>
+                </div>
+                <div class="money-line total-in-drawer">
+                  <span>الكاش الفعلي المفترض في الدرج:</span>
+                  <strong id="shiftViewExpectedCash">0.00 ج.م</strong>
+                </div>
+              </div>
+
+              <!-- Shift Actions -->
+              <div class="shift-actions-row">
+                <button class="btn-shift-action expense" id="btnRecordExpense">
+                  <span>💸 مصروف / عهدة</span>
+                </button>
+                <button class="btn-shift-action close-shift" id="btnCloseShiftModal">
+                  <span>🔒 تقفيل الشيفت (Z-Report)</span>
+                </button>
+                <button class="btn-shift-action open-shift hidden" id="btnOpenShiftModal">
+                  <span>🔓 فتح شيفت جديد</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Expenses & Audit History Card -->
+            <div class="shift-card shift-expenses-history">
+              <h3>سجل المصروفات والإيداعات في هذا الشيفت</h3>
+              <div class="expenses-list" id="shiftExpensesList">
+                <div class="empty-list-text">لا توجد مصروفات مسجلة حتى الآن</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 7: INVOICES HISTORY ================= -->
+      <div class="tab-pane" id="pane-history">
+        <div class="history-view-container">
+          <div class="history-toolbar">
+            <div class="history-filters">
+              <select id="historyFilterType" class="history-select">
+                <option value="">جميع أنواع الفواتير</option>
+                <option value="takeaway">تيك أواي</option>
+                <option value="dine_in">صالة</option>
+                <option value="delivery">دليفري</option>
+                <option value="voucher">بون سريع</option>
+              </select>
+              <input type="text" id="historySearchInput" class="pos-form-input" placeholder="🔍 بحث برقم الفاتورة، العميل، أو الهاتف..." style="width: 260px; padding: 6px 12px;">
+              <button class="history-refresh-btn" id="btnRefreshHistory">🔄 تحديث القائمة</button>
+            </div>
+            <div class="history-counter">
+              <span id="historyOrdersCount">0 فواتير مسجلة</span>
+            </div>
+          </div>
+
+          <!-- Invoices Table -->
+          <div class="history-table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>رقم الفاتورة</th>
+                  <th>الوقت والتاريخ</th>
+                  <th>النوع</th>
+                  <th>العميل / الطاولة / الطيار</th>
+                  <th>الأصناف</th>
+                  <th>طريقة الدفع</th>
+                  <th>الإجمالي</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <!-- Dynamically populated rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 8: SETTINGS & BRANDING & DRIVERS ================= -->
+      <div class="tab-pane" id="pane-settings">
+        <div class="settings-view-container">
+          <div class="settings-stack">
+            <!-- Card 0: Read-Only Branch & Core Identity (Synced from Website) -->
+            <div class="settings-card">
+              <h3>📍 بطاقة تعريف الفرع والمنظومة (ثوابت أساسية محمية)</h3>
+              <div class="ro-branch-grid">
+                <div class="ro-info-box">
+                  <span class="ro-info-label">اسم الفرع المعتمد</span>
+                  <strong class="ro-info-val" id="roBranchName">---</strong>
+                </div>
+                <div class="ro-info-box">
+                  <span class="ro-info-label">كود الفرع الرسمي (Website ID)</span>
+                  <strong class="ro-info-val" id="roBranchId" dir="ltr">---</strong>
+                </div>
+                <div class="ro-info-box">
+                  <span class="ro-info-label">العنوان</span>
+                  <strong class="ro-info-val" id="roBranchAddress">---</strong>
+                </div>
+                <div class="ro-info-box">
+                  <span class="ro-info-label">هاتف الفرع / مواعيد العمل</span>
+                  <strong class="ro-info-val" id="roBranchPhone">---</strong>
+                </div>
+              </div>
+              <div class="core-lock-note">
+                🔒 بيانات الشركة الأم، الأرقام الضريبية، وترويسة العلامة التجارية مثبّتة داخل نواة النظام ومسحوبة من الموقع الإلكتروني لضمان توحيد الفروع ومنع التلاعب.
+              </div>
+            </div>
+
+            <!-- Card 1: Branch Operational & Printer Settings -->
+            <div class="settings-card">
+              <h3>⚙️ إعدادات التشغيل والطباعة للفرع</h3>
+              <div class="settings-form-grid">
+                <div class="form-field">
+                  <label>رسوم التوصيل الافتراضية (ج.م)</label>
+                  <input type="number" id="setDeliveryDefaultFee" class="pos-form-input" value="15" min="0">
+                </div>
+                <div class="form-field">
+                  <label>نسبة الضريبة (%)</label>
+                  <input type="number" id="setVatRate" class="pos-form-input" value="0" min="0" step="0.5">
+                </div>
+                <div class="form-field">
+                  <label>عرض ورق الطابعة الحرارية</label>
+                  <select id="setPrinterType" class="pos-form-select">
+                    <option value="80mm">80mm (ورق عريض قياسي - الأفضل)</option>
+                    <option value="58mm">58mm (ورق صغير)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>طباعة تلقائية عند الدفع (POS)</label>
+                  <select id="setAutoPrint" class="pos-form-select">
+                    <option value="1">نعم (طباعة تلقائية بعد الدفع)</option>
+                    <option value="0">يدوي (معاينة فقط)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>فتح درج النقدية تلقائياً مع الطباعة</label>
+                  <select id="setCashDrawer" class="pos-form-select">
+                    <option value="1">نعم (إرسال أمر فتح الدرج)</option>
+                    <option value="0">لا</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>الطباعة التلقائية لأوردرات الموقع</label>
+                  <select id="setAutoPrintWeb" class="pos-form-select">
+                    <option value="0">يدوي (تنبيه شيك ثم القبول والطباعة) - موصى به</option>
+                    <option value="1">طباعة فورية عند وصول الأوردر 🖨️</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>التنبيه الصوتي العالي لأوردرات الموقع</label>
+                  <select id="setSoundWeb" class="pos-form-select">
+                    <option value="1">نعم (صوت تنبيه عالي ومتكرر 🔔)</option>
+                    <option value="0">صامت</option>
+                  </select>
+                </div>
+                <div class="form-field full-width">
+                  <label>رسالة تذييل البون (أسفل الفاتورة)</label>
+                  <input type="text" id="setReceiptFooter" class="pos-form-input" value="شكراً لزيارتكم بن لفازا - نتشرف بخدمتكم دائماً">
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Central Web Hub Sync Settings -->
+            <div class="settings-card">
+              <h3>🌐 الربط اللحظي مع المركز الرئيسي (Central Web Hub)</h3>
+              <div class="sync-status-banner" id="syncStatusIndicator">
+                <span>⏳ جاري فحص الاتصال بالمركز الرئيسي...</span>
+              </div>
+              <div class="settings-form-grid">
+                <div class="form-field">
+                  <label>تفعيل الربط المباشر والمزامنة</label>
+                  <select id="setWebSyncEnabled" class="pos-form-select">
+                    <option value="1">مفعل (بث فوري SSE + طابور أمان Outbox)</option>
+                    <option value="0">متوقف (عمل محلي فقط)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>مفتاح مصادقة المزامنة (Hub Key)</label>
+                  <input type="password" id="setHubSyncKey" class="pos-form-input" placeholder="LVZ-HUB-SYNC-...">
+                </div>
+                <div class="form-field full-width">
+                  <label>عنوان سيرفر المركز الرئيسي (Central Hub URL)</label>
+                  <div class="input-with-action">
+                    <input type="url" id="setCentralHubUrl" class="pos-form-input" value="http://127.0.0.1:3000" placeholder="http://127.0.0.1:3000" dir="ltr">
+                    <button type="button" class="field-btn" id="btnTriggerManualSync">🔄 مزامنة وترحيل الآن</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-actions">
+                <button class="btn-test-print" id="btnTestLoudSound">🔊 اختبار الصوت العالي</button>
+                <button class="btn-test-print" id="btnTestPrint">🖨️ معاينة وطباعة بون تجريبي</button>
+                <button class="btn-save-settings" id="btnSaveSettings">💾 حفظ إعدادات التشغيل والربط</button>
+              </div>
+            </div>
+
+            <!-- Card 3: Delivery Drivers Management -->
+            <div class="settings-card">
+              <h3>🛵 إدارة أسماء وأرقام طيارين الدليفري</h3>
+              <div class="driver-add-bar">
+                <input type="text" id="newCourierName" class="pos-form-input" placeholder="اسم الطيار (مثال: محمود كمال)">
+                <input type="tel" id="newCourierPhone" class="pos-form-input" placeholder="رقم موبايل الدليفري (01xxxxxxxxx)">
+                <button type="button" class="btn-save-settings" id="btnAddCourier">➕ إضافة طيار</button>
+              </div>
+              <div class="couriers-manage-list" id="couriersManageList">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Card 4: Branch Staff & Permissions (Manager / Supervisor Only) -->
+            <div class="settings-card" id="staffManageCard">
+              <h3>👥 إدارة طاقم الفرع والصلاحيات (كاشير / مشرف / مدير)</h3>
+              <div class="staff-form-grid">
+                <input type="text" id="newStaffFullName" class="pos-form-input" placeholder="الاسم الكامل للموظف">
+                <input type="text" id="newStaffUsername" class="pos-form-input" placeholder="اسم الدخول (إنجليزي)" dir="ltr">
+                <select id="newStaffRole" class="pos-form-select">
+                  <option value="cashier">كاشير (مبيعات فقط)</option>
+                  <option value="supervisor">مشرف فرع</option>
+                  <option value="manager">مدير فرع / عام</option>
+                </select>
+                <input type="password" id="newStaffPassword" class="pos-form-input" placeholder="كلمة المرور (4+ أرقام)" dir="ltr">
+                <input type="password" id="newStaffPin" class="pos-form-input" placeholder="رمز PIN سريع (اختياري)" dir="ltr">
+                <button type="button" class="btn-save-settings" id="btnAddStaff">➕ إضافة موظف</button>
+              </div>
+              <div class="staff-manage-list" id="staffManageList">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ================= MODALS & OVERLAYS ================= -->
+
+  <!-- 1. BEAN CUSTOMIZATION MODAL -->
+  <div class="pos-modal-overlay hidden" id="modalBeanCustomization">
+    <div class="pos-modal modal-bean">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">🫘</span>
+          <div>
+            <h3 id="beanModalTitle">تخصيص بن لفازا</h3>
+            <span class="modal-subtitle" id="beanModalRoast">تحميص إيطالي فاخر</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="btnCloseBeanModal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Step 1: Weight Selection -->
+        <div class="modal-section">
+          <label class="section-label">1. اختر وزن العبوة:</label>
+          <div class="weight-options-grid">
+            <button class="weight-btn active" data-weight="quarter" id="btnWeightQuarter">
+              <span class="w-label">ربع كيلو</span>
+              <span class="w-grams">250 جم</span>
+              <strong class="w-price" id="beanPriceQuarter">0 ج.م</strong>
+            </button>
+            <button class="weight-btn" data-weight="half" id="btnWeightHalf">
+              <span class="w-label">نصف كيلو</span>
+              <span class="w-grams">500 جم</span>
+              <strong class="w-price" id="beanPriceHalf">0 ج.م</strong>
+            </button>
+            <button class="weight-btn" data-weight="kilo" id="btnWeightKilo">
+              <span class="w-label">كيلو كامل</span>
+              <span class="w-grams">1000 جم</span>
+              <strong class="w-price" id="beanPriceKilo">0 ج.م</strong>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Grind Selection -->
+        <div class="modal-section">
+          <label class="section-label">2. اختر درجة الطحن:</label>
+          <div class="options-pills-grid" id="grindOptionsGrid">
+            <button class="opt-pill active" data-grind="تركي ناعم (مع وش)">تركي ناعم (مع وش)</button>
+            <button class="opt-pill" data-grind="اسبريسو وموكا بوت">اسبريسو وموكا بوت</button>
+            <button class="opt-pill" data-grind="فلتر وفرنش برس">فلتر وفرنش برس</button>
+            <button class="opt-pill" data-grind="حبوب كاملة (حصى)">حبوب كاملة (حصى)</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Seasoning Selection -->
+        <div class="modal-section">
+          <label class="section-label">3. اختر التحويجة والإضافات:</label>
+          <div class="options-pills-grid" id="seasoningOptionsGrid">
+            <button class="opt-pill active" data-seasoning="سادة">سادة (بدون إضافات)</button>
+            <button class="opt-pill" data-seasoning="محوج حبهان وسط">محوج حبهان وسط</button>
+            <button class="opt-pill" data-seasoning="محوج خصوصي حبهان ومستكة">محوج خصوصي مستكة وحبهان</button>
+            <button class="opt-pill" data-seasoning="توليفة عريس وزعفران">توليفة عريس وزعفران</button>
+          </div>
+        </div>
+
+        <!-- Quantity Picker -->
+        <div class="modal-section qty-section">
+          <label class="section-label">الكمية المطلوبة:</label>
+          <div class="modal-qty-picker">
+            <button class="qty-btn" id="btnBeanQtyMinus">-</button>
+            <span class="qty-num" id="beanModalQty">1</span>
+            <button class="qty-btn" id="btnBeanQtyPlus">+</button>
+          </div>
+          <div class="modal-calculated-total">
+            <span>الإجمالي:</span>
+            <strong id="beanModalSubtotal">0.00 ج.م</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" id="btnCancelBean">إلغاء</button>
+        <button class="btn-modal-confirm" id="btnConfirmAddBean">إضافة إلى الفاتورة ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. DISCOUNT MODAL -->
+  <div class="pos-modal-overlay hidden" id="modalDiscount">
+    <div class="pos-modal modal-sm">
+      <div class="modal-header">
+        <h3>تطبيق خصم على الفاتورة</h3>
+        <button class="modal-close-btn" id="btnCloseDiscountModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="discount-mode-tabs">
+          <button class="disc-mode active" data-mode="amount">مبلغ ثابت (ج.م)</button>
+          <button class="disc-mode" data-mode="percent">نسبة مئوية (%)</button>
+        </div>
+        <div class="form-field">
+          <input type="number" id="inputDiscountVal" class="pos-form-input large-digits" placeholder="0" min="0">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" id="btnCancelDiscount">إلغاء</button>
+        <button class="btn-modal-confirm" id="btnApplyDiscount">تطبيق الخصم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. EXPENSE / DEPOSIT MODAL -->
+  <div class="pos-modal-overlay hidden" id="modalExpense">
+    <div class="pos-modal modal-sm">
+      <div class="modal-header">
+        <h3>تسجيل حركة نقدية بالدرج</h3>
+        <button class="modal-close-btn" id="btnCloseExpenseModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field" style="margin-bottom: 10px;">
+          <label>نوع الحركة:</label>
+          <select id="inputExpenseType" class="pos-form-select">
+            <option value="expense">💸 مصروف نثري (خصم من الدرج)</option>
+            <option value="deposit">💰 إيداع عهدة (إضافة للدرج)</option>
+            <option value="safe_drop">🏦 تسليم خزنة رئيسية (سحب وترحيل من الدرج)</option>
+          </select>
+        </div>
+        <div class="form-field" style="margin-bottom: 10px;">
+          <label>المبلغ (ج.م):</label>
+          <input type="number" id="inputExpenseAmount" class="pos-form-input large-digits" placeholder="0.00" min="1">
+        </div>
+        <div class="form-field">
+          <label>البيان / السبب:</label>
+          <input type="text" id="inputExpenseTitle" class="pos-form-input" placeholder="مثال: شراء نعناع، نظافة، عهدة فكة...">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" id="btnCancelExpense">إلغاء</button>
+        <button class="btn-modal-confirm" id="btnConfirmExpense">حفظ الحركة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CLOSE SHIFT (Z-REPORT) MODAL -->
+  <div class="pos-modal-overlay hidden" id="modalCloseShift">
+    <div class="pos-modal modal-md">
+      <div class="modal-header">
+        <h3>تقفيل الشيفت وإصدار تقرير Z</h3>
+        <button class="modal-close-btn" id="btnCloseShiftCloseModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="z-report-box">
+          <div class="z-row">
+            <span>الكاش المسجل بالسيستم:</span>
+            <strong id="zSystemCash">0.00 ج.م</strong>
+          </div>
+          <div class="form-field">
+            <label>أدخل الكاش الفعلي الموجود في الدرج (بالجرد):</label>
+            <input type="number" id="inputActualCash" class="pos-form-input large-digits" placeholder="0.00">
+          </div>
+          <div class="z-diff-row" id="zDiffRow">
+            <span>الفارق (العجز / الزيادة):</span>
+            <strong id="zDiffAmount">0.00 ج.م</strong>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" id="btnCancelCloseShift">إلغاء</button>
+        <button class="btn-modal-confirm" id="btnConfirmCloseShift">تقفيل الشيفت وطباعة التقرير</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.5 OPEN NEW SHIFT MODAL -->
+  <div class="pos-modal-overlay hidden" id="modalOpenShift">
+    <div class="pos-modal modal-sm">
+      <div class="modal-header">
+        <h3>🔓 فتح شيفت وردية جديدة</h3>
+        <button class="modal-close-btn" id="btnCloseOpenShiftModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field" style="margin-bottom: 10px;">
+          <label>رقم الشيفت الجديد:</label>
+          <input type="number" id="openShiftNumber" class="pos-form-input" value="8" min="1">
+        </div>
+        <div class="form-field" style="margin-bottom: 10px;">
+          <label>اسم الكاشير:</label>
+          <input type="text" id="openShiftCashier" class="pos-form-input" value="">
+        </div>
+        <div class="form-field" style="margin-bottom: 10px;">
+          <label>الفرع:</label>
+          <input type="text" id="openShiftBranch" class="pos-form-input" readonly>
+        </div>
+        <div class="form-field">
+          <label>عهدة بداية الدرج (ج.م):</label>
+          <input type="number" id="openShiftOpeningCash" class="pos-form-input large-digits" value="500" min="0">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" id="btnCancelOpenShift">إلغاء</button>
+        <button class="btn-modal-confirm" id="btnConfirmOpenShift">فتح الشيفت الآن ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. TABLE TRANSFER MODAL -->
+  <div class="pos-modal-overlay hidden" id="modalTransferTable">
+    <div class="pos-modal modal-sm">
+      <div class="modal-header">
+        <h3>🔄 تحويل طلب لطاولة أخرى</h3>
+        <button class="modal-close-btn" id="btnCloseTransferModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field" style="margin-bottom: 12px;">
+          <label>من الطاولة المشغولة:</label>
+          <select id="transferFromSelect" class="pos-form-select"></select>
+        </div>
+        <div class="form-field">
+          <label>إلى الطاولة الخالية:</label>
+          <select id="transferToSelect" class="pos-form-select"></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" id="btnCancelTransfer">إلغاء</button>
+        <button class="btn-modal-confirm" id="btnConfirmTransfer">تنفيذ التحويل ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. COURIER DISPATCH MODAL -->
+  <div class="pos-modal-overlay hidden" id="modalCourierDispatch">
+    <div class="pos-modal modal-sm">
+      <div class="modal-header">
+        <h3>🛵 تسليم الطلب للطيار (خروج)</h3>
+        <button class="modal-close-btn" id="btnCloseCourierModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label>اختر كابتن التوصيل (الاسم والهاتف):</label>
+          <select id="dispatchSelectCourier" class="pos-form-select"></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" id="btnCancelCourierDispatch">إلغاء</button>
+        <button class="btn-modal-confirm" id="btnConfirmCourierDispatch">تسليم وخروج الطيار 🛵</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. HELD ORDERS MODAL -->
+  <div class="pos-modal-overlay hidden" id="modalHeldOrders">
+    <div class="pos-modal modal-md">
+      <div class="modal-header">
+        <h3>الفواتير المعلقة في الانتظار</h3>
+        <button class="modal-close-btn" id="btnCloseHeldModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="held-orders-list" id="heldOrdersList">
+          <div class="empty-list-text">لا توجد فواتير معلقة حالياً</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7.5 INCOMING WEB ORDER ALERT MODAL (CHIC LUXURY DESIGN) -->
+  <div class="pos-modal-overlay hidden" id="modalWebOrderAlert">
+    <div class="pos-modal modal-web-order">
+      <div class="modal-header web-order-header">
+        <div class="modal-title-wrap">
+          <div class="web-alert-badge-icon">🛎️</div>
+          <div>
+            <div class="web-alert-eyebrow">
+              <span class="live-dot-soft"></span>
+              <span>طلب إلكتروني فوري من الموقع</span>
+            </div>
+            <h3>تفاصيل طلب العميل الأونلاين</h3>
+            <div class="web-alert-meta-tags">
+              <span class="meta-tag-code" id="webAlertOrderCode">LAV-XXXXXX</span>
+              <span class="meta-tag-branch" id="webAlertBranch">الفرع الرئيسي</span>
+              <span class="meta-tag-time" id="webAlertTime">--:--</span>
+            </div>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="btnCloseWebAlert" title="إغلاق مؤقت">✕</button>
+      </div>
+
+      <div class="modal-body web-alert-body">
+        <!-- Customer Details Card -->
+        <div class="web-cust-grid">
+          <div class="web-cust-tile">
+            <span class="tile-lbl">👤 اسم العميل</span>
+            <strong id="webAlertCustName">-</strong>
+          </div>
+          <div class="web-cust-tile">
+            <span class="tile-lbl">📞 رقم الموبايل</span>
+            <strong id="webAlertCustPhone" class="phone-highlight" dir="ltr">-</strong>
+          </div>
+          <div class="web-cust-tile full-span">
+            <span class="tile-lbl">📍 عنوان التوصيل</span>
+            <span id="webAlertCustAddress" class="addr-val">-</span>
+          </div>
+          <div class="web-cust-tile full-span notes-tile hidden" id="webAlertNotesRow">
+            <span class="tile-lbl">📝 ملاحظات العميل للبار والدليفري</span>
+            <span id="webAlertCustNotes" class="notes-val">-</span>
+          </div>
+        </div>
+
+        <!-- Ordered Items Section -->
+        <div class="web-items-header">
+          <span>☕ الأصناف المطلوبة ومواصفات الطحن</span>
+        </div>
+        <div class="web-items-preview" id="webAlertItemsList">
+          <!-- Dynamic items list -->
+        </div>
+
+        <!-- Optional Instant Courier Assignment -->
+        <div class="web-courier-assign-row">
+          <label for="webAlertCourierSelect">🛵 تعيين طيار دليفري مباشرة (اختياري):</label>
+          <select id="webAlertCourierSelect" class="pos-form-select">
+            <option value="">تعيين لاحقاً عند التجهيز</option>
+          </select>
+        </div>
+
+        <!-- Pricing Summary -->
+        <div class="web-pricing-summary">
+          <div class="pricing-sub-row">
+            <span>إجمالي المنتجات: <strong id="webAlertSubtotal">0.00 ج.م</strong></span>
+            <span>خدمة التوصيل: <strong id="webAlertDeliveryFee">0.00 ج.م</strong></span>
+          </div>
+          <div class="web-order-total-banner">
+            <span>💰 المطلوب تحصيله عند التسليم:</span>
+            <strong id="webAlertGrandTotal">0.00 ج.م</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer web-alert-footer">
+        <button class="btn-web-reject" id="btnRejectWebOrder" title="رفض وإلغاء الطلب">❌ رفض</button>
+        <button class="btn-modal-cancel" id="btnDismissWebOrder">⏸️ تأجيل</button>
+        <button class="btn-action bar-ticket" id="btnPrintWebBarTicket">☕ بون البار</button>
+        <button class="btn-web-accept" id="btnAcceptAndPrintWebOrder">✅ قبول وطباعة الفاتورة (Enter)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. THERMAL RECEIPT PRINT PREVIEW MODAL -->
+  <div class="pos-modal-overlay hidden" id="modalReceiptPreview">
+    <div class="pos-modal modal-receipt">
+      <div class="modal-header">
+        <h3 id="receiptPreviewTitle">معاينة بون الفاتورة الحراري</h3>
+        <button class="modal-close-btn" id="btnCloseReceiptPreview">✕</button>
+      </div>
+      <div class="modal-body receipt-scroll-body">
+        <!-- Receipt Content (also used by window.print) -->
+        <div class="thermal-receipt" id="thermalReceiptContent">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" id="btnCloseReceiptBtn">إغلاق</button>
+        <button class="btn-modal-confirm" id="btnPrintReceiptBtn">🖨️ طباعة الآن (Print)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic Scripts -->
+  <!-- ==================== POS Login & Lock Screen Overlay ==================== -->
+  <div class="pos-login-overlay" id="posLoginOverlay">
+    <div class="login-shell">
+      <div class="login-brand-side">
+        <div class="login-branch-header">
+          <div class="login-logo-badge">☕ LAVAZZA</div>
+          <div>
+            <h2 id="loginBranchTitle">بوابة فرع بن لفازا</h2>
+            <p id="loginBranchAddress" class="text-muted">نظام الكاشير الموحد - متصل بالمركز الرئيسي</p>
+          </div>
+        </div>
+        <div class="login-section-title">اختر حساب الموظف أو المدير للدخول السريع:</div>
+        <div class="login-quick-users" id="loginQuickUsers">
+          <div class="text-muted">جاري تحميل قائمة الموظفين...</div>
+        </div>
+        <div class="login-core-footer">
+          <span>🔒 نظام محمي بتوقيع الصلاحيات وسجل الرقابة المركزية</span>
+          <span id="loginCoreCompanyBadge">بن لفازا - إدارة مركزية موحدة</span>
+        </div>
+      </div>
+
+      <div class="login-auth-side">
+        <h3 id="loginSelectedUserLabel">تسجيل الدخول إلى الكاشير</h3>
+        <div class="login-field-group">
+          <label for="loginUsernameInput">اسم المستخدم</label>
+          <input type="text" id="loginUsernameInput" class="pos-input" placeholder="مثال: cashier أو manager أو admin" autocomplete="off" dir="ltr">
+        </div>
+        <div class="login-field-group">
+          <label for="loginSecretInput">كلمة المرور أو رمز الدخول السريع (PIN)</label>
+          <input type="password" id="loginSecretInput" class="pos-input login-secret-box" placeholder="••••" autocomplete="off" dir="ltr">
+        </div>
+        <div class="login-pin-pad" id="loginPinPad">
+          <button type="button" class="pin-key" data-pin="1">1</button>
+          <button type="button" class="pin-key" data-pin="2">2</button>
+          <button type="button" class="pin-key" data-pin="3">3</button>
+          <button type="button" class="pin-key" data-pin="4">4</button>
+          <button type="button" class="pin-key" data-pin="5">5</button>
+          <button type="button" class="pin-key" data-pin="6">6</button>
+          <button type="button" class="pin-key" data-pin="7">7</button>
+          <button type="button" class="pin-key" data-pin="8">8</button>
+          <button type="button" class="pin-key" data-pin="9">9</button>
+          <button type="button" class="pin-key pin-key-clear" data-pin="clear">مسح</button>
+          <button type="button" class="pin-key" data-pin="0">0</button>
+          <button type="button" class="pin-key pin-key-back" data-pin="back">⌫</button>
+        </div>
+        <div class="login-error-msg hidden" id="loginErrorMsg"></div>
+        <button type="button" class="btn-login-submit" id="btnSubmitPosLogin">🔓 دخول وبدء العمل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Manager PIN Verification Modal ==================== -->
+  <div class="pos-modal-overlay hidden" id="modalManagerPin">
+    <div class="pos-modal modal-sm">
+      <div class="modal-header">
+        <h3>🛡️ تفويض المدير / مشرف الفرع</h3>
+        <button type="button" class="modal-close-btn" id="btnCloseManagerPin">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="managerPinReason" class="text-muted" style="margin-bottom:12px;">يتطلب هذا الإجراء إدخال رمز المرور (PIN) الخاص بمدير النظام أو مشرف الفرع.</p>
+        <input type="password" id="inputManagerPin" class="pos-input login-secret-box" placeholder="أدخل رمز المدير PIN" dir="ltr" autocomplete="off">
+        <div class="login-error-msg hidden" id="managerPinError"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-cancel" id="btnCancelManagerPin">إلغاء</button>
+        <button type="button" class="btn-modal-confirm" id="btnConfirmManagerPin">تأكيد الصلاحية ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Branch Audit Log Modal ==================== -->
+  <div class="pos-modal-overlay hidden" id="modalAuditLogs">
+    <div class="pos-modal modal-lg">
+      <div class="modal-header">
+        <h3>📜 سجل الرقابة والأحداث الأمنية للفرع</h3>
+        <button type="button" class="modal-close-btn" id="btnCloseAuditLogs">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="audit-toolbar">
+          <span class="text-muted">يتم ترحيل كافة الأحداث تلقائياً إلى لوحة المدير المركزية.</span>
+          <button type="button" class="field-btn" id="btnRefreshAuditLogs">🔄 تحديث السجل</button>
+        </div>
+        <div class="audit-list-container" id="auditLogsList">
+          <div class="text-muted">جاري التحميل...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/pos.js"></script>
+</body>
+</html>

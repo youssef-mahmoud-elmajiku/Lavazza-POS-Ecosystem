@@ -1,0 +1,24 @@
+{
+  "name": "bon-lavazza-official",
+  "version": "2.0.0",
+  "description": "الموقع الرسمي الاحترافي لبن لفازا - الفيوم (LAVAZZA Fayoum)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "lavazza",
+    "coffee",
+    "fayoum",
+    "بن لفازا",
+    "قهوة"
+  ],
+  "author": "Bon Lavazza",
+  "license": "MIT",
+  "dependencies": {
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}
